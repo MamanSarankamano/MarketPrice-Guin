@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block title %}Accueil - MarketPrice Guinée{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="row mb-5 align-items-center">
+    <div class="col-lg-7">
+        <span
+            class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-10 mb-3 px-3 py-2 rounded-pill fw-bold">
+            <i class="bi bi-stars me-1"></i> La référence des prix
+        </span>
+        <h1 class="display-4 fw-bold mb-3 lh-1">
+            Suivez les prix du marché <br>
+            <span class="text-gradient">en temps réel</span>
+        </h1>
+        <p class="lead text-muted mb-4">
+            MarketPrice aide les consommateurs, commerçants et ONG à prendre les meilleures décisions grâce à une
+            transparence totale sur les prix des denrées alimentaires en Guinée.
+        </p>
+        <div class="d-flex gap-3">
+            <a href="{{ url_for('main.prix') }}" class="btn btn-primary btn-lg shadow-sm fw-bold px-4">
+                <i class="bi bi-search me-2"></i>Voir les prix
+            </a>
+            <a href="{{ url_for('main.prediction') }}" class="btn btn-outline-dark btn-lg fw-bold px-4">
+                <i class="bi bi-graph-up me-2"></i>Prévisions
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-5 d-none d-lg-block">
+        <img src="https://source.unsplash.com/random/600x400/?market,fruit,vegetable" alt="Marché"
+            class="img-fluid rounded-4 shadow-lg border border-white border-5 transform-hover">
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 hover-lift">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-4 me-3">
+                    <i class="bi bi-basket3-fill fs-3 text-primary"></i>
+                </div>
+                <div>
+                    <h2 class="mb-0 fw-bold">{{ total_produits }}</h2>
+                    <p class="text-muted mb-0 small text-uppercase fw-bold">Produits suivis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 hover-lift">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-success bg-opacity-10 p-3 rounded-4 me-3">
+                    <i class="bi bi-shop fs-3 text-success"></i>
+                </div>
+                <div>
+                    <h2 class="mb-0 fw-bold">{{ total_marches }}</h2>
+                    <p class="text-muted mb-0 small text-uppercase fw-bold">Marchés couverts</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 hover-lift">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-warning bg-opacity-10 p-3 rounded-4 me-3">
+                    <i class="bi bi-bar-chart-fill fs-3 text-warning"></i>
+                </div>
+                <div>
+                    <h2 class="mb-0 fw-bold">{{ total_entries }}</h2>
+                    <p class="text-muted mb-0 small text-uppercase fw-bold">Relevés de prix</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Features & Recent Activity -->
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-activity me-2 text-primary"></i>Derniers Relevés</h5>
+                <a href="{{ url_for('main.prix') }}" class="btn btn-sm btn-light">Tout voir</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Produit</th>
+                                <th>Marché</th>
+                                <th>Prix</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in recent_entries %}
+                            <tr>
+                                <td class="ps-4 fw-medium">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-light rounded p-1 me-2 icon-grid-center">
+                                            <i class="bi bi-box-seam text-secondary small"></i>
+                                        </div>
+                                        {{ entry.produit.nom }}
+                                    </div>
+                                </td>
+                                <td class="text-muted">{{ entry.marche.nom }}</td>
+                                <td class="fw-bold text-dark">{{ "{:,.0f}".format(entry.prix) }} GNF</td>
+                                <td class="text-muted small">{{ entry.date.strftime('%d/%m') }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-muted">Awaiting data...</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <h5 class="fw-bold mb-3">Accès Rapide</h5>
+        <div class="d-flex flex-column gap-3">
+            <a href="{{ url_for('main.comparaison') }}"
+                class="card border-0 shadow-sm text-decoration-none hover-scale">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-purple-subtle p-3 rounded-circle me-3">
+                        <i class="bi bi-arrow-left-right fs-4 text-accent"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold text-dark mb-1">Comparateur</h6>
+                        <p class="text-muted small mb-0">Trouvez le moins cher</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="{{ url_for('main.saisie') }}" class="card border-0 shadow-sm text-decoration-none hover-scale">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-success bg-opacity-10 p-3 rounded-circle me-3">
+                        <i class="bi bi-plus-lg fs-4 text-success"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold text-dark mb-1">Contribuer</h6>
+                        <p class="text-muted small mb-0">Ajouter un prix</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="{{ url_for('main.rapports') }}" class="card border-0 shadow-sm text-decoration-none hover-scale">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-info bg-opacity-10 p-3 rounded-circle me-3">
+                        <i class="bi bi-file-earmark-text fs-4 text-info"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold text-dark mb-1">Rapports</h6>
+                        <p class="text-muted small mb-0">Télécharger les données</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="card text-white border-0 shadow-sm mt-4 overflow-hidden card-testimonial">
+            <div class="card-body p-4 position-relative">
+                <i class="bi bi-quote position-absolute text-white opacity-25 quote-icon"></i>
+                <p class="fst-italic mb-3 position-relative z-1">"Grâce à MarketPrice, j'ai économisé 15% sur mes achats
+                    mensuels en choisissant le bon marché."</p>
+                <div class="d-flex align-items-center">
+                    <div class="bg-white rounded-circle me-2" style="width: 30px; height: 30px;"></div>
+                    <small class="fw-bold">Fatoumata Diallo</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion - MarketPrice{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-6 col-lg-5">
+        <div class="text-center mb-4">
+            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                style="width: 64px; height: 64px;">
+                <i class="bi bi-person-fill fs-2"></i>
+            </div>
+            <h2 class="fw-bold text-dark">Bon retour !</h2>
+            <p class="text-muted">Connectez-vous pour accéder à votre espace.</p>
+        </div>
+
+        <div class="card border-0 shadow-lg">
+            <div class="card-body p-4 p-md-5">
+                <form method="POST" action="{{ url_for('auth.login', next=request.args.get('next')) }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-uppercase">Nom d'utilisateur</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i
+                                    class="bi bi-person text-muted"></i></span>
+                            <input type="text" name="username" class="form-control border-start-0 ps-0"
+                                placeholder="Entrez votre pseudo" required autofocus>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-uppercase d-flex justify-content-between">
+                            Mot de passe
+                            <a href="#" class="text-decoration-none small">Oublié ?</a>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i
+                                    class="bi bi-lock text-muted"></i></span>
+                            <input type="password" name="password" class="form-control border-start-0 ps-0"
+                                placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" name="remember" class="form-check-input" id="remember">
+                        <label class="form-check-label small" for="remember">Se souvenir de moi</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2 mb-3 shadow-sm">Se
+                        connecter</button>
+
+                    <p class="text-center mb-0 small text-muted">
+                        Pas encore de compte ? <a href="{{ url_for('auth.register') }}" class="fw-bold">S'inscrire
+                            gratuitement</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

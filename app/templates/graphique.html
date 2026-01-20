@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Graphiques - MarketPrice Guinée{% endblock %}
+
+{% block content %}
+<h2>Évolution des prix</h2>
+<p class="lead">Visualisez l'évolution des prix dans le temps</p>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="GET" action="{{ url_for('main.graphique') }}" class="row g-3">
+                    <div class="col-md-5">
+                        <label for="produit_id" class="form-label">Produit</label>
+                        <select class="form-select" id="produit_id" name="produit_id" required>
+                            <option value="">Sélectionner un produit</option>
+                            {% for produit in produits %}
+                            <option value="{{ produit.id }}" {% if produit_id == produit.id %}selected{% endif %}>
+                                {{ produit.nom }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label for="marche_id" class="form-label">Marché (optionnel)</label>
+                        <select class="form-select" id="marche_id" name="marche_id">
+                            <option value="">Tous les marchés</option>
+                            {% for marche in marches %}
+                            <option value="{{ marche.id }}" {% if marche_id == marche.id %}selected{% endif %}>
+                                {{ marche.nom }} - {{ marche.ville }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="submit" class="btn btn-primary w-100">Afficher</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if graph_json %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div id="graphique"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    Sélectionnez un produit pour afficher son évolution de prix.
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{% if graph_json %}
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script>
+    var graph = {{ graph_json|safe }};
+    Plotly.newPlot('graphique', graph.data, graph.layout);
+</script>
+{% endif %}
+{% endblock %}
+

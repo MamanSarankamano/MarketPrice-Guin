@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Espace Pro - MarketPrice{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <span class="badge bg-dark text-warning border border-warning mb-2">PRO / ONG</span>
+        <h2 class="fw-bold text-dark">Espace Professionnel</h2>
+        <p class="text-muted mb-0">Outils d'analyse avancée et gestion des risques.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <button class="btn btn-outline-dark">
+            <i class="bi bi-gear me-2"></i>Configuration
+        </button>
+        <button class="btn btn-primary ms-2">
+            <i class="bi bi-download me-2"></i> Rapport Complet
+        </button>
+    </div>
+</div>
+
+<!-- Pro Stats Loop -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card bg-danger text-white border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-white-50 text-uppercase small fw-bold">Alerte Critique</h6>
+                <h3 class="mb-0 fw-bold mt-2">Riz Importé</h3>
+                <p class="mb-0 small mt-1"><i class="bi bi-arrow-up-circle-fill"></i> +15% ce mois (Madina)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-white border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small fw-bold">Volatilité Moyenne</h6>
+                <h3 class="mb-0 fw-bold mt-2 text-primary">4.2%</h3>
+                <p class="mb-0 small mt-1 text-success"><i class="bi bi-arrow-down"></i> -0.5% vs semaine dernière</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-white border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small fw-bold">Couverture Marchés</h6>
+                <h3 class="mb-0 fw-bold mt-2">12/15</h3>
+                <p class="mb-0 small mt-1 text-muted">Regions Actives</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-dark text-white border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-white-50 text-uppercase small fw-bold"> Prévisions IA</h6>
+                <h3 class="mb-0 fw-bold mt-2 text-info">Active</h3>
+                <p class="mb-0 small mt-1">Modèle mis à jour hier</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Risk Map / Chart Placeholder -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">Analyse des Risques (Prix)</h5>
+                <select class="form-select w-auto form-select-sm">
+                    <option>Cette Semaine</option>
+                    <option>Ce Mois</option>
+                    <option>Ce Trimestre</option>
+                </select>
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center bg-light" style="min-height: 300px;">
+                <p class="text-muted"><i class="bi bi-bar-chart-fill me-2"></i> Graphique d'évolution des marchés à
+                    risque (À intégrer)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold">Actions Rapides</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="{{ url_for('main.rapports') }}" class="list-group-item list-group-item-action py-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary bg-opacity-10 p-2 rounded me-3 text-primary"><i
+                                class="bi bi-file-earmark-pdf"></i></div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Générer Rapport ONG</h6>
+                            <small class="text-muted">Format standardisé</small>
+                        </div>
+                    </div>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action py-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-success bg-opacity-10 p-2 rounded me-3 text-success"><i
+                                class="bi bi-geo-alt"></i></div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Carte des pénuries</h6>
+                            <small class="text-muted">Signaler une zone</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="card bg-info bg-opacity-10 border-info border-opacity-25 shadow-sm">
+            <div class="card-body">
+                <h6 class="fw-bold text-info-emphasis">Information Réseaux</h6>
+                <p class="small mb-0 text-muted">Le marché de Labé signale des perturbations d'approvisionnement en
+                    oignons. Impact prix estimé +10%.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

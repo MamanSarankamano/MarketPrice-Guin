@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscription - MarketPrice{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center" style="min-height: 80vh;">
+    <div class="col-md-8 col-lg-6">
+        <div class="text-center mb-4 mt-4">
+            <h2 class="fw-bold text-primary">Rejoignez la communauté</h2>
+            <p class="text-muted">Créez un compte pour contribuer et accéder aux données avancées.</p>
+        </div>
+
+        <div class="card border-0 shadow-lg mb-5">
+            <div class="card-body p-4 p-md-5">
+                <form method="POST" action="{{ url_for('auth.register') }}">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-uppercase">Nom d'utilisateur</label>
+                            <input type="text" name="username" class="form-control"
+                                placeholder="Choisissez un pseudo unique" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-uppercase">Adresse Email</label>
+                            <input type="email" name="email" class="form-control" placeholder="votre@email.com"
+                                required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-uppercase">Mot de passe</label>
+                            <input type="password" name="password" class="form-control" placeholder="8 caractères min."
+                                required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-uppercase">Confirmer</label>
+                            <input type="password" name="password_confirm" class="form-control"
+                                placeholder="Répétez le mot de passe" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold small text-uppercase">Je suis...</label>
+                            <div class="d-flex gap-3">
+                                <div class="form-check card-radio flex-fill p-3 border rounded text-center">
+                                    <input class="form-check-input float-none mb-2" type="radio" name="role"
+                                        id="roleUser" value="user" checked>
+                                    <label class="form-check-label d-block small fw-bold text-muted" for="roleUser">
+                                        <i class="bi bi-person d-block fs-4 mb-1"></i> Particulier
+                                    </label>
+                                </div>
+                                <div class="form-check card-radio flex-fill p-3 border rounded text-center">
+                                    <input class="form-check-input float-none mb-2" type="radio" name="role"
+                                        id="roleCommercant" value="commercant">
+                                    <label class="form-check-label d-block small fw-bold text-muted"
+                                        for="roleCommercant">
+                                        <i class="bi bi-shop d-block fs-4 mb-1"></i> Commerçant
+                                    </label>
+                                </div>
+                                <div class="form-check card-radio flex-fill p-3 border rounded text-center">
+                                    <input class="form-check-input float-none mb-2" type="radio" name="role"
+                                        id="roleONG" value="ong">
+                                    <label class="form-check-label d-block small fw-bold text-muted" for="roleONG">
+                                        <i class="bi bi-building d-block fs-4 mb-1"></i> ONG
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-primary w-100 fw-bold py-3 shadow-sm">Créer mon
+                                compte</button>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <p class="small text-muted mb-0">Déjà inscrit ? <a href="{{ url_for('auth.login') }}"
+                                class="fw-bold">Connexion</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
