@@ -15,7 +15,17 @@ login_manager = LoginManager()
 def load_user(user_id):
     """Callback pour charger un utilisateur depuis la session"""
     from app.models import User
-    return User.query.get(int(user_id))
+    # Utiliser la session SQLAlchemy moderne plutôt que Query.get (déprécié)
+    return db.session.get(User, int(user_id))
+
+from flask import request, jsonify, redirect, url_for
+
+@login_manager.unauthorized_handler
+def unauthorized():
+    """Gérer les accès non autorisés"""
+    if request.path.startswith('/api'):
+        return jsonify({'success': False, 'message': 'Authentification requise'}), 401
+    return redirect(url_for('auth.login'))
 
 def create_app():
     """Factory function pour créer l'application Flask"""

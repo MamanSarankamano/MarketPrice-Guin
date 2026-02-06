@@ -184,8 +184,10 @@ def comparaison():
     comparison_data = []
     
     if produit_id and marche_ids:
+        from app import db
         for marche_id in marche_ids:
-            marche = Marche.query.get(marche_id)
+            # Utiliser la session SQLAlchemy pour éviter l'API legacy .query.get
+            marche = db.session.get(Marche, marche_id)
             latest_entry = PriceEntry.query.filter_by(
                 produit_id=produit_id,
                 marche_id=marche_id,

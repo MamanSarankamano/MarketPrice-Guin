@@ -14,7 +14,8 @@ def test_dashboard_redirect(client):
     """Test that accessing dashboard without login redirects"""
     response = client.get('/dashboard')
     assert response.status_code == 302
-    assert b"/auth/login" in response.headers.get("Location")
+    # Location est une chaîne de caractères, pas des bytes
+    assert "/auth/login" in response.headers.get("Location", "")
 
 def test_prices_page(client):
     """Test that prices page loads"""

@@ -4,7 +4,8 @@ depuis différentes sources en ligne
 """
 import requests
 from bs4 import BeautifulSoup
-from datetime import datetime
+from datetime import datetime, timedelta
+import random
 import time
 import logging
 from typing import List, Dict, Optional
@@ -173,6 +174,91 @@ class PriceCollector:
         db_session.commit()
         logger.info(f"{saved_count} entrées de prix sauvegardées")
         return saved_count
+
+
+class SimulatedPriceScraper(WebScraper):
+    """
+    Scraper simulé qui génère des prix aléatoires pour les produits
+    et marchés déjà existants dans la base de données.
+    Utilisé pour alimenter la base sans dépendre de sources externes.
+    """
+
+    def __init__(
+        self,
+        min_price: int = 5000,
+        max_price: int = 250000,
+        days_back: int = 7,
+        entries_per_day: int = 3,
+    ):
+        super().__init__()
+        self.min_price = min_price
+        self.max_price = max_price
+        self.days_back = days_back
+        self.entries_per_day = entries_per_day
+
+    def scrape(self) -> List[Dict]:
+        """
+        Génère des entrées de prix simulées pour les derniers jours.
+        Le format de sortie est compatible avec PriceCollector.save_to_database.
+        """
+        from app.models import Produit, Marche
+        from app import db
+
+        results: List[Dict] = []
+
+        # Récupérer les produits et marchés existants
+        produits = Produit.query.all()
+        marches = Marche.query.all()
+
+        if not produits or not marches:
+            logger.warning(
+                "SimulatedPriceScraper: aucun produit ou marché en base, "
+                "lance d'abord scripts/init_data.py."
+            )
+            return results
+
+        today = datetime.now().date()
+
+        for day_offset in range(self.days_back):
+            date = today - timedelta(days=day_offset)
+
+            # Pour chaque jour, générer quelques entrées aléatoires
+            for _ in range(self.entries_per_day):
+                produit = random.choice(produits)
+                marche = random.choice(marches)
+
+                # Générer un prix dans une plage raisonnable, ajustée par catégorie
+                base_min = self.min_price
+                base_max = self.max_price
+
+                if produit.categorie.lower().startswith("céréales") or produit.categorie.lower().startswith("cereal"):
+                    base_min, base_max = 5000, 150000
+                elif "huile" in produit.nom.lower():
+                    base_min, base_max = 15000, 300000
+
+                prix = random.randint(base_min, base_max)
+
+                results.append(
+                    {
+                        "produit": produit.nom,
+                        "prix": prix,
+                        "marche": marche.nom,
+                        "date": date,
+                        "unite": produit.unite,
+                        "categorie": produit.categorie,
+                        "ville": marche.ville,
+                        "region": marche.region,
+                        "type_marche": marche.type_marche or "urbain",
+                    }
+                )
+
+        logger.info(
+            "SimulatedPriceScraper: %d entrées simulées générées sur %d jours",
+            len(results),
+            self.days_back,
+        )
+
+        return results
 
 
 def run_scraping():
