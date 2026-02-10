@@ -12,6 +12,46 @@ MarketPrice Guinée est une application web développée pour répondre au probl
 - Générer des rapports d'analyse
 - Prédire les tendances de prix
 
+## ⚠️ IMPORTANT - AUDIT FRONTEND/BACKEND (2026-02-10)
+
+**🚨 ATTENTION:** Le frontend et le backend sont actuellement **INCOMPATIBLES** et nécessitent des corrections avant utilisation.
+
+### Problème identifié
+Le backend est configuré comme une **API JSON pure**, tandis que le frontend utilise des **formulaires HTML classiques**. Cette incompatibilité empêche l'authentification et la communication entre les deux composants.
+
+### Documentation complète disponible
+
+📚 **Commencez par lire:** `APERCU_RAPIDE.md` (2 minutes)
+
+Puis consultez selon vos besoins:
+
+| Document | Description | Temps |
+|----------|-------------|-------|
+| **INDEX.md** | Guide de navigation de toute la documentation | 5 min |
+| **RESUME_VISUEL.md** | Vue d'ensemble graphique de l'audit | 5 min |
+| **RAPPORT_AUDIT_FRONTEND_BACKEND.md** | Analyse détaillée des problèmes | 20 min |
+| **SOLUTION_INTEGRATION.md** | Code complet des solutions | 30 min |
+| **CHECKLIST_INTEGRATION.md** | Plan d'action avec checkboxes | 10 min |
+| **frontend/README.md** | Documentation du frontend | 15 min |
+
+### Solutions proposées
+
+**Option 1 - Rapide (2-3 heures):** Modification AJAX des formulaires  
+**Option 2 - Complète (6-8 heures):** Serveur Flask frontend (Recommandé)  
+**Option 3 - Long terme (2-3 semaines):** Migration vers SPA (React/Vue)
+
+➡️ **Tout le code nécessaire est fourni dans `SOLUTION_INTEGRATION.md`**
+
+### État actuel
+
+- ✅ **Backend (BACKEND/):** Fonctionnel - API JSON complète
+- ❌ **Frontend (frontend/):** Non fonctionnel - Nécessite corrections
+- ❌ **Intégration:** Impossible sans modifications
+
+**Pour démarrer rapidement:** Suivez `CHECKLIST_INTEGRATION.md`
+
+---
+
 ## 🚀 Installation
 
 ### Prérequis

@@ -1,0 +1,3 @@
+PATH: marketprice.db EXISTS: False
+PATH: instance\marketprice.db EXISTS: True
+TABLES: [('alembic_version',), ('users',), ('marches',), ('produits',), ('price_entries',), ('price_alerts',)]

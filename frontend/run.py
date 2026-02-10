@@ -1,0 +1,10 @@
+"""
+Point d'entrée du serveur Flask Frontend
+MarketPrice Guinée
+"""
+from app import create_app
+
+app = create_app()
+
+if __name__ == '__main__':
+    app.run(debug=True, port=3000, host='0.0.0.0')

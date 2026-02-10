@@ -1,0 +1,116 @@
+Load test run: 2026-02-09T16:43:14.617553Z
+Endpoint: /api/prix
+  Requests: 100, Errors: 0, Duration: 8.655s, RPS: 11.55
+  Statuses: {500: 100}
+  Latency ms: min=381.26 p50=805.78 p95=1344.67 max=1585.84
+Endpoint: /api/comparaison
+  Requests: 100, Errors: 0, Duration: 0.83s, RPS: 120.44
+  Statuses: {400: 100}
+  Latency ms: min=52.67 p50=74.44 p95=119.27 max=130.72
+
+Load test run: 2026-02-09T16:55:35.743908Z
+Endpoint: /api/prix
+  Requests: 100, Errors: 0, Duration: 8.315s, RPS: 12.03
+  Statuses: {500: 100}
+  Latency ms: min=328.91 p50=795.48 p95=1144.93 max=1323.45
+Endpoint: /api/comparaison
+  Requests: 100, Errors: 0, Duration: 0.855s, RPS: 116.96
+  Statuses: {400: 100}
+  Latency ms: min=52.18 p50=68.65 p95=131.96 max=148.77
+
+Load test run: 2026-02-09T17:23:37.564521Z
+Endpoint: /api/prix?produit_id=1
+  Requests: 50, Errors: 0, Duration: 9.101s, RPS: 5.49
+  Statuses: {500: 50}
+  Latency ms: min=413.84 p50=887.9 p95=1266.11 max=1298.56
+Endpoint: /api/comparaison?produit_id=1
+  Requests: 50, Errors: 0, Duration: 7.905s, RPS: 6.33
+  Statuses: {500: 50}
+  Latency ms: min=351.07 p50=798.66 p95=960.78 max=1070.25
+
+Load test run: 2026-02-09T17:44:25.831038Z
+Endpoint: /api/prix?produit_id=1
+  Requests: 100, Errors: 0, Duration: 0.806s, RPS: 124.14
+  Statuses: {200: 100}
+  Latency ms: min=52.43 p50=73.73 p95=105.21 max=137.02
+Endpoint: /api/comparaison?produit_id=1
+  Requests: 100, Errors: 0, Duration: 0.983s, RPS: 101.73
+  Statuses: {200: 100}
+  Latency ms: min=9.17 p50=48.03 p95=567.21 max=610.37
+
+Load test run: 2026-02-09T17:56:39.820148Z
+Endpoint: /api/prix?produit_id=1
+  Requests: 100, Errors: 0, Duration: 1.556s, RPS: 64.27
+  Statuses: {200: 100}
+  Latency ms: min=37.94 p50=55.78 p95=1036.91 max=1091.9
+Endpoint: /api/comparaison?produit_id=1
+  Requests: 100, Errors: 0, Duration: 0.843s, RPS: 118.61
+  Statuses: {200: 100}
+  Latency ms: min=19.46 p50=64.18 p95=195.57 max=312.41
+
+Load test run: 2026-02-09T18:34:53.331366Z
+Endpoint: /api/comparaison
+  Requests: 100, Errors: 0, Duration: 0.844s, RPS: 118.45
+  Statuses: {400: 100}
+  Latency ms: min=49.1 p50=75.09 p95=171.85 max=207.97
+
+Load test run: 2026-02-09T18:35:57.658633Z
+Endpoint: /api/comparaison?produit_id=1
+  Requests: 100, Errors: 0, Duration: 0.861s, RPS: 116.16
+  Statuses: {200: 100}
+  Latency ms: min=50.09 p50=70.95 p95=155.59 max=215.51
+
+Load test run: 2026-02-09T18:44:13.301769Z
+Endpoint: /api/comparaison?produit_id=1
+  Requests: 50, Errors: 0, Duration: 0.518s, RPS: 96.54
+  Statuses: {200: 50}
+  Latency ms: min=13.84 p50=59.75 p95=331.79 max=363.38
+
+Load test run: 2026-02-09T18:48:10.467547Z
+Endpoint: /api/comparaison?produit_id=1
+  Requests: 100, Errors: 0, Duration: 0.736s, RPS: 135.89
+  Statuses: {200: 100}
+  Latency ms: min=13.74 p50=62.04 p95=137.51 max=188.52
+
+Load test run: 2026-02-09T20:23:50.692473Z
+Endpoint: /api/comparaison?produit_id=1
+  Requests: 100, Errors: 0, Duration: 0.641s, RPS: 156.0
+  Statuses: {200: 100}
+  Latency ms: min=34.07 p50=56.79 p95=89.49 max=141.45
+
+Load test run: 2026-02-09T20:26:03.496056Z
+Endpoint: /api/comparaison?produit_id=1
+  Requests: 200, Errors: 0, Duration: 1.356s, RPS: 147.52
+  Statuses: {200: 200}
+  Latency ms: min=50.58 p50=127.16 p95=167.25 max=181.8
+
+Load test run: 2026-02-10T07:12:39.780255Z
+Endpoint: /api/prix
+  Requests: 100, Errors: 100, Duration: 63.391s, RPS: 1.58
+  Statuses: {}
+  Latency ms: min=None p50=None p95=None max=None
+Endpoint: /api/comparaison
+  Requests: 100, Errors: 90, Duration: 84.51s, RPS: 1.18
+  Statuses: {400: 10}
+  Latency ms: min=8408.53 p50=8448.73 p95=8580.66 max=8614.37
+
+Load test run: 2026-02-10T07:15:47.824710Z
+Endpoint: /api/prix
+  Requests: 100, Errors: 0, Duration: 13.704s, RPS: 7.3
+  Statuses: {500: 100}
+  Latency ms: min=609.87 p50=1391.6 p95=1942.63 max=2419.11
+Endpoint: /api/comparaison
+  Requests: 100, Errors: 0, Duration: 0.888s, RPS: 112.66
+  Statuses: {400: 100}
+  Latency ms: min=59.36 p50=75.32 p95=143.95 max=164.52
+
+Load test run: 2026-02-10T09:57:42.583422Z
+Endpoint: /api/prix
+  Requests: 100, Errors: 50, Duration: 56.706s, RPS: 1.76
+  Statuses: {500: 50}
+  Latency ms: min=550.51 p50=1255.68 p95=6247.37 max=6668.3
+Endpoint: /api/comparaison
+  Requests: 100, Errors: 0, Duration: 0.764s, RPS: 130.84
+  Statuses: {400: 100}
+  Latency ms: min=48.64 p50=68.87 p95=94.55 max=107.98
+
