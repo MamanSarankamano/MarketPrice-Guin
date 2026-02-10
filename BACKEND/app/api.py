@@ -56,7 +56,9 @@ def get_prix():
     page = max(1, request.args.get('page', 1, type=int))
     per_page = min(request.args.get('per_page', 100, type=int), 500)
 
-    query = PriceEntry.query.options(selectinload(PriceEntry.produit), selectinload(PriceEntry.marche)).filter_by(is_validated=True)
+    # On désactive temporairement le filtre de validation pour que l'utilisateur 
+    # voie ses produits immédiatement après la saisie
+    query = PriceEntry.query.options(selectinload(PriceEntry.produit), selectinload(PriceEntry.marche))
 
     if produit_id:
         query = query.filter_by(produit_id=produit_id)

@@ -1,0 +1,349 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import product_image %}
+
+{% block title %}Accueil - MarketPrice Guinée{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<!-- Full Width Hero Section -->
+<div class="hero-full-width position-relative mb-5">
+    <!-- Background Image -->
+    <div class="hero-bg-overlay"></div>
+    <img src="{{ url_for('static', filename='img/Marché africain coloré et animé.png') }}"
+        alt="Marché africain coloré et animé" class="hero-bg-image">
+
+    <!-- Hero Content Overlay -->
+    <div class="container position-relative h-100 z-2">
+        <div class="row h-100 align-items-center justify-content-center py-5">
+            <div class="col-lg-10 py-5 text-center">
+                <div class="animate-slide-up">
+
+
+                    <h1 class="display-5 fw-black mb-4 text-white text-shadow text-uppercase">
+                        Bienvenue sur Market<span class="text-accent">Price</span>
+                    </h1>
+
+                    <p class="lead text-white mb-5 fs-5 mx-auto pe-lg-0 text-shadow fw-medium"
+                        style="max-width: 700px;">
+                        Système d'Information et de Management des Prix alimentaires.
+                        Suivez l'évolution des prix en temps réel sur toute l'étendue du territoire.
+                    </p>
+
+                    <!-- Hero Search Overlay -->
+                    <div class="card border-0 shadow-lg mb-5 rounded-4 overflow-hidden animate-slide-up delay-100 mx-auto"
+                        style="max-width: 650px; background: rgba(255, 255, 255, 0.95);">
+                        <div class="card-body p-2">
+                            <form action="{{ url_for('main.prix') }}" method="GET" class="row g-2">
+                                <div class="col-md-7">
+                                    <div class="input-group input-group-lg border-0">
+                                        <span class="input-group-text bg-transparent border-0 text-accent">
+                                            <i class="bi bi-search"></i>
+                                        </span>
+                                        <input type="text" name="q" class="form-control border-0 shadow-none fs-6"
+                                            placeholder="Quel produit cherchez-vous ?">
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <button type="submit"
+                                        class="btn btn-primary btn-lg w-100 rounded-3 fw-bold shadow-sm">
+                                        Trouver le prix
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-center gap-4 animate-slide-up delay-200">
+                        <div class="avatar-group d-flex">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm border border-2 border-white"
+                                style="width: 40px; height: 40px; margin-left: -10px; z-index: 3;">MK</div>
+                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm border border-2 border-white"
+                                style="width: 40px; height: 40px; margin-left: -10px; z-index: 2;">AD</div>
+                            <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm border border-2 border-white"
+                                style="width: 40px; height: 40px; margin-left: -10px; z-index: 1;">SD</div>
+                        </div>
+                        <div class="text-white-50 small">
+                            <span class="text-white fw-bold">+5,000</span> utilisateurs actifs en Guinée
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Elements removed for cleaner centered design -->
+        </div>
+    </div>
+</div>
+
+<!-- Stats Cards Section -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="stat-card stat-card-orange overflow-hidden">
+            <div class="stat-card-bg"
+                style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=400');">
+            </div>
+            <div class="stat-card-overlay"></div>
+            <div class="stat-card-content p-4">
+                <div class="stat-icon-box mb-3">
+                    <i class="bi bi-basket3"></i>
+                </div>
+                <h2 class="stat-value">{{ total_produits }}</h2>
+                <p class="stat-label">Produits suivis</p>
+                <div class="stat-progress">
+                    <div class="progress-bar" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-card-dark overflow-hidden">
+            <div class="stat-card-bg"
+                style="background-image: url('https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&q=80&w=400');">
+            </div>
+            <div class="stat-card-overlay"></div>
+            <div class="stat-card-content p-4">
+                <div class="stat-icon-box mb-3">
+                    <i class="bi bi-shop"></i>
+                </div>
+                <h2 class="stat-value">{{ total_marches }}</h2>
+                <p class="stat-label">Marchés couverts</p>
+                <div class="stat-progress">
+                    <div class="progress-bar" style="width: 60%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-card-gold overflow-hidden">
+            <div class="stat-card-bg"
+                style="background-image: url('https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&q=80&w=400');">
+            </div>
+            <div class="stat-card-overlay"
+                style="background: linear-gradient(to top, rgba(17, 24, 39, 0.9), transparent);"></div>
+            <div class="stat-card-content p-4">
+                <div class="stat-icon-box mb-3 bg-secondary">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <h2 class="stat-value text-white">{{ total_entries }}</h2>
+                <p class="stat-label text-white-50">Relevés enregistrés</p>
+                <div class="stat-progress">
+                    <div class="progress-bar bg-white" style="width: 85%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- How it works section -->
+<div class="py-5 mb-5 border-top border-bottom border-light">
+    <div class="text-center mb-5">
+        <h6 class="text-accent fw-bold text-uppercase letter-spacing-2">Guide Rapide</h6>
+        <h2 class="fw-bold display-5">Comment ça marche ?</h2>
+    </div>
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100">
+                <div class="feature-icon-wrapper mb-4 hvr-bounce-in">
+                    <i class="bi bi-search"></i>
+                </div>
+                <h5 class="fw-bold mb-3">1. Recherchez</h5>
+                <p class="text-muted small">Trouvez instantanément le prix d'un produit spécifique dans votre ville ou
+                    région grâce à notre moteur de recherche intelligent.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100">
+                <div class="feature-icon-wrapper mb-4 hvr-bounce-in">
+                    <i class="bi bi-arrow-left-right"></i>
+                </div>
+                <h5 class="fw-bold mb-3">2. Comparez</h5>
+                <p class="text-muted small">Analysez les différences de prix entre les marchés locaux pour dénicher les
+                    meilleures opportunités et économiser sur vos achats.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100">
+                <div class="feature-icon-wrapper mb-4 hvr-bounce-in">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+                <h5 class="fw-bold mb-3">3. Contribuez</h5>
+                <p class="text-muted small">Participez à la transparence des prix en ajoutant les tarifs que vous
+                    observez directement sur le terrain pour aider la communauté.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Features & Recent Activity -->
+<div class="row g-4 mb-5">
+    <div class="col-lg-8">
+        <div class="dashboard-card h-100 border-0 shadow-sm overflow-hidden">
+            <div class="card-header bg-white py-4 px-4 border-bottom d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <div class="feature-icon-wrapper-sm me-3 bg-warm-soft">
+                        <i class="bi bi-activity text-accent"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-0 fw-bold text-dark letter-spacing-1">Derniers Relevés</h5>
+                        <div class="d-flex align-items-center mt-1">
+                            <span class="pulse-icon me-2"></span>
+                            <p class="text-muted small mb-0">Mise à jour en direct des marchés</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="{{ url_for('main.prix') }}"
+                    class="btn btn-sm btn-light rounded-pill px-3 fw-bold border text-muted hvr-forward">
+                    Tout voir <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4 border-0 text-uppercase small fw-bold text-muted">Produit</th>
+                                <th class="border-0 text-uppercase small fw-bold text-muted">Marché</th>
+                                <th class="border-0 text-uppercase small fw-bold text-muted">Prix (GNF)</th>
+                                <th class="pe-4 border-0 text-uppercase small fw-bold text-muted text-end">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in recent_entries %}
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-2 overflow-hidden shadow-sm me-3 border"
+                                            style="width: 45px; height: 45px; background: #fff;">
+                                            {{ product_image(entry.produit.nom, entry.produit.id, alt=entry.produit.nom)
+                                            }}
+                                        </div>
+                                        <span class="fw-bold text-dark fs-5">{{ entry.produit.nom }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge border bg-light text-secondary rounded-pill px-3 py-2 fw-medium">
+                                        {{ entry.marche.nom }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="fw-bold text-dark fs-5">{{ "{:,.0f}".format(entry.prix) }}</span>
+                                        <span class="text-muted ms-1 small">GNF</span>
+                                    </div>
+                                </td>
+                                <td class="pe-4 text-end">
+                                    <div class="d-flex align-items-center justify-content-end text-muted">
+                                        <i class="bi bi-calendar3 me-2"></i>
+                                        {{ entry.date.strftime('%d/%m') }}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-5">
+                                    <div class="empty-state-modern py-5">
+                                        <div class="empty-state-icon-v2 mb-4">
+                                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M20 12V19C20 20.1046 19.1046 21 18 21H6C4.89543 21 4 20.1046 4 19V12"
+                                                    stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" />
+                                                <path
+                                                    d="M4 8C4 6.89543 4.89543 6 6 6H18C19.1046 6 20 6.89543 20 8V12H4V8Z"
+                                                    stroke="#cbd5e1" stroke-width="1.5" />
+                                                <path d="M12 11V14M12 14L10.5 12.5M12 14L13.5 12.5" stroke="#ff7e00"
+                                                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                        </div>
+                                        <h5 class="text-dark fw-bold mb-2">Pas encore de relevés ?</h5>
+                                        <p class="text-muted mx-auto mb-4" style="max-width: 300px;">
+                                            Les premières données de prix apparaîtront ici dès qu'un utilisateur les
+                                            aura enregistrées.
+                                        </p>
+                                        <a href="{{ url_for('main.saisie') }}"
+                                            class="btn btn-dark rounded-pill px-5 py-2 fw-bold shadow-lg hvr-grow">
+                                            <i class="bi bi-plus-circle-fill me-2 text-accent"></i> Ajouter le premier
+                                            prix
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <h5 class="fw-bold mb-4 px-1 letter-spacing-1 text-uppercase small text-muted">Accès Rapide</h5>
+        <div class="d-flex flex-column gap-3">
+            <a href="{{ url_for('main.comparaison') }}" class="quick-access-card-premium text-decoration-none group">
+                <div class="card-body p-4 d-flex align-items-center">
+                    <div class="premium-icon-box bg-orange-subtle text-accent shadow-sm me-3">
+                        <i class="bi bi-arrow-left-right"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="fw-bold text-dark mb-0 fs-15">Comparateur</h6>
+                        <p class="text-muted small mb-0 opacity-75">Trouvez le meilleur marché</p>
+                    </div>
+                    <div class="arrow-indicator">
+                        <i class="bi bi-chevron-right"></i>
+                    </div>
+                </div>
+            </a>
+
+            <a href="{{ url_for('main.saisie') }}" class="quick-access-card-premium text-decoration-none group">
+                <div class="card-body p-4 d-flex align-items-center">
+                    <div class="premium-icon-box bg-green-subtle text-success-vibrant shadow-sm me-3">
+                        <i class="bi bi-plus-lg"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="fw-bold text-dark mb-0 fs-15">Contribuer</h6>
+                        <p class="text-muted small mb-0 opacity-75">Ajouter un relevé</p>
+                    </div>
+                    <div class="arrow-indicator">
+                        <i class="bi bi-chevron-right"></i>
+                    </div>
+                </div>
+            </a>
+
+            <a href="{{ url_for('main.rapports') }}" class="quick-access-card-premium text-decoration-none group">
+                <div class="card-body p-4 d-flex align-items-center">
+                    <div class="premium-icon-box bg-blue-subtle text-primary shadow-sm me-3">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="fw-bold text-dark mb-0 fs-15">Rapports</h6>
+                        <p class="text-muted small mb-0 opacity-75">Analyses hebdomadaires</p>
+                    </div>
+                    <div class="arrow-indicator">
+                        <i class="bi bi-chevron-right"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm mt-4 card-testimonial position-relative overflow-hidden rounded-4">
+            <div class="position-absolute top-0 end-0 p-3 opacity-10">
+                <i class="bi bi-quote display-1 text-white"></i>
+            </div>
+            <div class="card-body p-4 position-relative z-1">
+                <p class="fst-italic mb-3 text-white text-opacity-75 lead">"Grâce à MarketPrice, j'ai économisé 15% sur
+                    mes achats mensuels en choisissant le bon marché."</p>
+                <div class="d-flex align-items-center border-top border-white border-opacity-10 pt-3">
+                    <div class="bg-white rounded-circle me-3 d-flex align-items-center justify-content-center text-dark fw-bold shadow-sm"
+                        style="width: 40px; height: 40px;">FD</div>
+                    <div>
+                        <h6 class="fw-bold text-white mb-0">Fatoumata Diallo</h6>
+                        <small class="text-white text-opacity-50">Utilisatrice vérifiée</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

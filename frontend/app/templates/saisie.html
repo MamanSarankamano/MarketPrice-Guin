@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Contribution - MarketPrice{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-dark">Ajouter un Prix</h2>
+            <p class="text-muted">Participez à la transparence des prix en partageant vos observations sur le marché.
+            </p>
+        </div>
+
+        <div class="card border-0 shadow-lg overflow-hidden">
+            <div class="card-header bg-black-premium py-4 text-center">
+                <h5 class="mb-0 fw-bold text-white"><i class="bi bi-pencil-square me-2 text-accent"></i>Formulaire de
+                    contribution</h5>
+            </div>
+            <div class="card-body p-4 p-md-5 bg-white">
+                <form method="POST" action="{{ url_for('main.saisie') }}">
+                    <!-- Produit -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-uppercase small text-muted">Produit observé</label>
+                        <select name="produit_id" class="form-select form-select-lg" required>
+                            <option value="">Sélectionnez un produit...</option>
+                            {% for produit in produits %}
+                            <option value="{{ produit.id }}">{{ produit.nom }} ({{ produit.unite }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Marché -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-uppercase small text-muted">Marché</label>
+                        <select name="marche_id" class="form-select form-select-lg" required>
+                            <option value="">Sélectionnez un marché...</option>
+                            {% for marche in marches %}
+                            <option value="{{ marche.id }}">{{ marche.nom }} - {{ marche.ville }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Prix & Date -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-7">
+                            <label class="form-label fw-bold text-uppercase small text-muted">Prix (GNF)</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-light border-end-0">GNF</span>
+                                <input type="number" name="prix" class="form-control border-start-0"
+                                    placeholder="Ex: 5000" required min="100">
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <label class="form-label fw-bold text-uppercase small text-muted">Date</label>
+                            <input type="date" name="date" class="form-control form-control-lg" value="{{ today }}"
+                                required>
+                        </div>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-uppercase small text-muted">Observations
+                            (Optionnel)</label>
+                        <textarea name="notes" class="form-control" rows="3"
+                            placeholder="Qualité du produit, affluence, pénurie..."></textarea>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-secondary w-100 btn-lg fw-bold shadow-sm mb-3 rounded-pill">
+                        <i class="bi bi-check-lg me-2"></i>Enregistrer le prix
+                    </button>
+                    <p class="text-muted small text-center mb-0">
+                        <i class="bi bi-shield-lock-fill me-1"></i> Vos contributions seront validées par la communauté.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

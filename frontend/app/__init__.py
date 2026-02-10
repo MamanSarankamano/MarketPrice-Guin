@@ -14,13 +14,12 @@ from config import Config
 def create_app():
     """Créer et configurer l'application Flask frontend"""
     
-    # Calculer le chemin absolu vers le dossier racine du frontend
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    market_price_dir = os.path.join(base_dir, 'MarketPrice-Guin-e', 'app')
+    # Calculer le chemin absolu vers le dossier de l'application
+    app_dir = os.path.dirname(os.path.abspath(__file__))
     
     # Définir les chemins vers templates et static
-    template_folder = os.path.join(market_price_dir, 'templates')
-    static_folder = os.path.join(market_price_dir, 'static')
+    template_folder = os.path.join(app_dir, 'templates')
+    static_folder = os.path.join(app_dir, 'static')
     
     # Vérifier que les dossiers existent
     if not os.path.exists(template_folder):

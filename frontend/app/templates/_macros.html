@@ -1,0 +1,53 @@
+{% macro product_image(product_name, product_id, class='w-100 h-100 object-fit-cover', alt='', style='') %}
+{% set prod_name = product_name|lower %}
+{% if 'riz' in prod_name %}
+{% set img_url = url_for('static', filename='img/riz_grain_dor.png') %}
+{% elif 'sel' in prod_name %}
+{% set img_url = url_for('static', filename='img/img1.png') %}
+{% elif 'sucre' in prod_name %}
+{% set img_url = url_for('static', filename='img/img2.png') %}
+{% elif 'arachide' in prod_name or 'pâte' in prod_name %}
+{% set img_url = url_for('static', filename='img/img3.png') %}
+{% elif 'viande' in prod_name or 'boeuf' in prod_name or 'mouton' in prod_name %}
+{% set img_url = url_for('static', filename='img/img4.png') %}
+{% elif 'banane' in prod_name or 'plantain' in prod_name %}
+{% set img_url = url_for('static', filename='img/img5.png') %}
+{% elif 'farine' in prod_name or 'pain' in prod_name %}
+{% set img_url = url_for('static', filename='img/img6.png') %}
+{% elif 'maïs' in prod_name or 'mais' in prod_name %}
+{% set img_url = url_for('static', filename='img/img7.png') %}
+{% elif 'lait' in prod_name or 'fromage' in prod_name %}
+{% set img_url = url_for('static', filename='img/img8.png') %}
+{% elif 'manioc' in prod_name or 'tapioca' in prod_name %}
+{% set img_url = url_for('static', filename='img/img9.png') %}
+{% elif 'café' in prod_name or 'cafe' in prod_name or 'cacao' in prod_name %}
+{% set img_url = url_for('static', filename='img/img10.png') %}
+{% elif 'piment' in prod_name or 'poivre' in prod_name %}
+{% set img_url = url_for('static', filename='img/img11.png') %}
+{% elif 'pomme de terre' in prod_name or 'patate' in prod_name %}
+{% set img_url = url_for('static', filename='img/img12.png') %}
+{% elif 'aubergine' in prod_name or 'aubergi' in prod_name %}
+{% set img_url = url_for('static', filename='img/img13.png') %}
+{% elif 'tomate' in prod_name %}
+{% set img_url = url_for('static', filename='img/img14.png') %}
+{% elif 'poisson' in prod_name or 'frais' in prod_name %}
+{% set img_url = url_for('static', filename='img/img15.png') %}
+{% elif 'gombo' in prod_name %}
+{% set img_url = url_for('static', filename='img/img16.png') %}
+{% elif 'fonio' in prod_name or 'mil' in prod_name %}
+{% set img_url = url_for('static', filename='img/img17.png') %}
+{% elif 'poulet' in prod_name or 'œuf' in prod_name or 'oeuf' in prod_name %}
+{% set img_url = url_for('static', filename='img/poulet.png') %}
+{% elif 'oignon' in prod_name %}
+{% set img_url = url_for('static', filename='img/oignons.png') %}
+{% elif 'huile' in prod_name %}
+{% set img_url = url_for('static', filename='img/huile_grain_dor.png') %}
+{% elif 'ananas' in prod_name %}
+{% set img_url = url_for('static', filename='img/img19.png') %}
+{% else %}
+{% set img_index = (product_id % 17) + 1 %}
+{% set img_url = url_for('static', filename='img/img' ~ img_index ~ '.png') %}
+{% endif %}
+<img src="{{ img_url }}" alt="{{ alt if alt else product_name }}" class="{{ class }}" {% if style %}style="{{ style }}"
+    {% endif %}>
+{% endmacro %}

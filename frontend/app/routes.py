@@ -40,48 +40,71 @@ def inject_user():
 @main_bp.route('/')
 def index():
     """Page d'accueil"""
-    stats, _ = api_client.get_statistiques()
-    return render_template('index.html', stats=stats)
+    # Récupérer les stats et les dernières entrées via le dashboard
+    try:
+        response = api_client.get_dashboard()
+        data = response[0] if isinstance(response, tuple) else response
+        stats = {
+            'total_produits': data.get('total_produits', 0),
+            'total_marches': data.get('total_marches', 0),
+            'total_entries': data.get('total_entries', 0)
+        }
+        recent_data = data.get('recent_entries', [])
+    except:
+        stats = {}
+        recent_data = []
+
+    # Mocking for template compatibility
+    class MockEntry:
+        def __init__(self, d):
+            self.produit = type('P', (), {'nom': d.get('produit', ''), 'id': 0, 'unite': d.get('unite', 'kg')})()
+            self.marche = type('M', (), {'nom': d.get('marche', ''), 'ville': d.get('ville', '')})()
+            self.prix = d.get('prix', 0)
+            from datetime import datetime
+            try:
+                self.date = datetime.fromisoformat(d.get('date', '').replace('Z', '+00:00'))
+            except:
+                self.date = datetime.now()
+
+    recent_entries = [MockEntry(e) for e in recent_data]
+    return render_template('index.html', stats=stats, recent_entries=recent_entries)
 
 @main_bp.route('/prix')
 def prix():
     """Page des prix"""
-    region = request.args.get('region', 'Kindia')
+    region = request.args.get('region')
     produit_id = request.args.get('produit_id', type=int)
-    
-    # Récupérer les produits pour le filtre
+
+    # Récupérer TOUS les prix du système
+    entries, _ = api_client.get_prix()
     produits, _ = api_client.get_produits()
     
-    # Récupérer les prix
-    entries, _ = api_client.get_prix(produit_id=produit_id)
-    
-    # Filtrer par région (côté frontend car le backend filtre par marché)
-    if region and entries:
+    # Filtrage manuel par région si nécessaire
+    if region and region.lower() != 'toutes':
         entries = [e for e in entries if e.get('ville', '').lower() == region.lower()]
     
-    # Convertir les entrées en objets mock pour les templates
+    # Filtrage par produit
+    if produit_id:
+        entries = [e for e in entries if e.get('produit_id') == produit_id]
+
     class MockEntry:
         def __init__(self, data):
             self.id = data.get('id')
             self.prix = data.get('prix', 0)
             self.date_str = data.get('date', '')
-            self.source = data.get('source', '')
             
-            # Mock produit
             class MockProduit:
                 nom = data.get('produit', '')
                 unite = data.get('unite', 'kg')
                 id = data.get('produit_id', 0)
             self.produit = MockProduit()
             
-            # Mock marche
             class MockMarche:
                 nom = data.get('marche', '')
                 ville = data.get('ville', '')
                 id = data.get('marche_id', 0)
             self.marche = MockMarche()
             
-            # Mock date
             from datetime import datetime
             try:
                 self.date = datetime.fromisoformat(self.date_str.replace('Z', '+00:00'))
@@ -90,7 +113,6 @@ def prix():
     
     mock_entries = [MockEntry(e) for e in entries]
     
-    # Mock produits
     class MockProduit:
         def __init__(self, data):
             self.id = data.get('id')
@@ -99,10 +121,7 @@ def prix():
     
     mock_produits = [MockProduit(p) for p in produits]
     
-    return render_template('prix.html', 
-                         entries=mock_entries, 
-                         produits=mock_produits, 
-                         produit_id=produit_id)
+    return render_template('prix.html', entries=mock_entries, produits=mock_produits, produit_id=produit_id)
 
 @main_bp.route('/comparaison')
 def comparaison():

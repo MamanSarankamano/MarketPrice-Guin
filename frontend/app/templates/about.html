@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+
+{% block title %}À Propos - Notre Vision & Engagement - MarketPrice Guinée{% endblock %}
+
+{% block content %}
+<!-- Hero Section Professional -->
+<div class="row pt-5 pb-5 align-items-center">
+    <div class="col-lg-7 animate-slide-up">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-4">
+                <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}"
+                        class="text-accent text-decoration-none fw-bold">Accueil</a></li>
+                <li class="breadcrumb-item active fw-medium" aria-current="page">À Propos</li>
+            </ol>
+        </nav>
+        <h6 class="text-accent fw-bold text-uppercase letter-spacing-2 mb-3">Notre Identité</h6>
+        <h1 class="display-3 fw-black text-dark mb-4 lh-tight">
+            Redéfinir la <span class="text-accent">Transparence</span> des Marchés en Guinée
+        </h1>
+        <p class="lead text-muted fs-4 mb-5" style="max-width: 600px;">
+            Plus qu'une plateforme, MarketPrice est un catalyseur de confiance. Nous transformons les données complexes
+            en informations actionnables pour chaque citoyen guinéen.
+        </p>
+        <div class="d-flex gap-3">
+            <a href="#vision" class="btn btn-primary px-4 py-3 rounded-4 fw-bold shadow-lg">Notre Vision</a>
+            <a href="{{ url_for('main.prix') }}" class="btn btn-outline-dark px-4 py-3 rounded-4 fw-bold">Produits &
+                Prix</a>
+        </div>
+    </div>
+    <div class="col-lg-5 d-none d-lg-block">
+        <div class="position-relative">
+            <div class="bg-accent position-absolute"
+                style="width: 100%; height: 100%; top: 20px; right: -20px; z-index: -1; border-radius: 40px; opacity: 0.1;">
+            </div>
+            <img src="{{ url_for('static', filename='img/market_hero.png') }}" class="img-fluid rounded-4 shadow-2xl"
+                alt="MarketPrice Concept">
+        </div>
+    </div>
+</div>
+
+<!-- Divider with subtle gradient -->
+<div class="py-4">
+    <hr class="opacity-10">
+</div>
+
+<!-- Core Values Grid -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card border-0 bg-white shadow-sm p-4 rounded-5 h-100 transition-hover">
+            <div class="bg-green-subtle rounded-4 p-3 d-inline-block mb-3" style="width: fit-content;">
+                <i class="bi bi-graph-up-arrow text-success fs-3"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Innovation Data</h4>
+            <p class="text-muted">Nous utilisons l'IA pour prédire les tendances du marché avant qu'elles ne
+                surviennent.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 bg-white shadow-sm p-4 rounded-5 h-100 transition-hover">
+            <div class="bg-blue-subtle rounded-4 p-3 d-inline-block mb-3" style="width: fit-content;">
+                <i class="bi bi-shield-check text-primary fs-3"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Intégrité Totale</h4>
+            <p class="text-muted">Chaque donnée est vérifiée sur le terrain pour garantir une fiabilité de 98%.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 bg-white shadow-sm p-4 rounded-5 h-100 transition-hover">
+            <div class="bg-orange-subtle rounded-4 p-3 d-inline-block mb-3" style="width: fit-content;">
+                <i class="bi bi-people text-accent fs-3"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Impact Social</h4>
+            <p class="text-muted">Protéger le pouvoir d'achat des familles guinéennes est notre priorité absolue.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Mission & Vision Split - PROFESSIONAL FIX -->
+<div id="vision" class="row g-0 mb-5 rounded-5 overflow-hidden shadow-2xl">
+    <div class="col-lg-6">
+        <div class="h-100 p-5 bg-white d-flex flex-column justify-content-center">
+            <div class="mb-4">
+                <span class="badge bg-green-subtle text-success px-3 py-2 rounded-pill fw-bold text-uppercase">La
+                    Mission</span>
+            </div>
+            <h2 class="fw-black mb-4 display-6">Éclairer les Consommateurs</h2>
+            <p class="text-muted fs-5 mb-0">
+                L'asymétrie de l'information est le plus grand obstacle au développement. MarketPrice donne le pouvoir
+                aux citoyens en leur offrant une fenêtre temps-réel sur les prix pratiqués dans chaque préfecture de
+                Guinée.
+            </p>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="h-100 p-5 bg-dark text-white d-flex flex-column justify-content-center">
+            <div class="mb-4">
+                <span class="badge bg-secondary px-3 py-2 rounded-pill fw-bold text-uppercase">La Vision</span>
+            </div>
+            <h2 class="fw-black mb-4 display-6 text-white">Un Standard National</h2>
+            <p class="text-white text-opacity-75 fs-5 mb-0">
+                Nous bâtissons l'infrastructure qui stabilisera l'économie guinéenne. Notre vision est de devenir le
+                pont numérique entre les producteurs, les commerçants et les ménages pour une croissance équitable.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Interactive Stats Section -->
+<div class="py-5">
+    <div class="row g-4">
+        <!-- Main Highlight Card -->
+        <div class="col-lg-4">
+            <div class="card h-100 border-0 bg-white rounded-5 shadow-sm p-4 border-start border-5 border-warning transition-hover"
+                style="border-color: var(--secondary-color) !important;">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="bg-orange-subtle rounded-circle p-4 flex-shrink-0">
+                        <i class="bi bi-clock-history text-accent fs-2"></i>
+                    </div>
+                    <div>
+                        <h2 class="fw-black mb-0 display-5">24/7</h2>
+                        <h6 class="text-uppercase text-muted small fw-bold mb-0">Surveillance</h6>
+                    </div>
+                </div>
+                <p class="mt-4 text-muted border-top pt-3">Une plateforme qui ne dort jamais pour protéger votre budget
+                    quotidien.</p>
+            </div>
+        </div>
+
+        <!-- Right side stats -->
+        <div class="col-lg-8">
+            <div class="row h-100 g-4">
+                <div class="col-md-6">
+                    <div
+                        class="card h-100 border-0 bg-white rounded-5 shadow-sm p-4 border-start border-5 border-success transition-hover">
+                        <div class="d-flex align-items-center gap-4">
+                            <div class="bg-green-subtle rounded-circle p-4 flex-shrink-0">
+                                <i class="bi bi-geo-alt-fill text-success fs-2"></i>
+                            </div>
+                            <div>
+                                <h2 class="fw-black mb-0 display-5">33+</h2>
+                                <h6 class="text-uppercase text-muted small fw-bold mb-0">Préfectures</h6>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-muted border-top pt-3">Présents dans chaque centre urbain et rural
+                            stratégique de la République.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div
+                        class="card h-100 border-0 bg-white rounded-5 shadow-sm p-4 border-start border-5 border-primary transition-hover">
+                        <div class="d-flex align-items-center gap-4">
+                            <div class="bg-blue-subtle rounded-circle p-4 flex-shrink-0">
+                                <i class="bi bi-database-fill-check text-primary fs-2"></i>
+                            </div>
+                            <div>
+                                <h2 class="fw-black mb-0 display-5">100k+</h2>
+                                <h6 class="text-uppercase text-muted small fw-bold mb-0">Données</h6>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-muted border-top pt-3">Le plus grand historique de prix alimentaires jamais
+                            constitué en Guinée.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Experience Image & Engagement Section -->
+<div class="row align-items-center py-5 mb-4">
+    <div class="col-lg-6 mb-5 mb-lg-0 order-lg-2">
+        <div class="ps-lg-5">
+            <h2 class="fw-black mb-4">L'Intelligence Humaine alliée à la Technologie</h2>
+            <p class="text-muted fs-5 mb-4">
+                MarketPrice n'est pas seulement un algorithme de prédiction. C'est le fruit du travail quotidien de
+                centaines de contributeurs locaux qui parcourent les marchés de Conakry à Nzérékoré.
+            </p>
+
+            <div class="row g-4 mb-4">
+                <div class="col-sm-6">
+                    <div class="p-4 bg-white rounded-4 shadow-sm border-0 h-100 transition-hover">
+                        <i class="bi bi-pin-map-fill text-accent fs-3 mb-2 d-block"></i>
+                        <h6 class="fw-bold mb-1">Preuve GPS</h6>
+                        <p class="small text-muted mb-0">Localisation certifiée pour chaque relevé effectué sur le
+                            terrain.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="p-4 bg-white rounded-4 shadow-sm border-0 h-100 transition-hover">
+                        <i class="bi bi-shield-lock-fill text-primary fs-3 mb-2 d-block"></i>
+                        <h6 class="fw-bold mb-1">Sécurité IA</h6>
+                        <p class="small text-muted mb-0">Détection automatique et filtrage des prix aberrants en temps
+                            réel.</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="{{ url_for('auth.register') }}"
+                class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow-lg">Devenir contributeur</a>
+        </div>
+    </div>
+    <div class="col-lg-6 order-lg-1">
+        <div class="position-relative">
+            <div class="bg-secondary position-absolute"
+                style="width: 100%; height: 100%; bottom: -15px; left: -15px; z-index: -1; border-radius: 40px; opacity: 0.15;">
+            </div>
+            <img src="{{ url_for('static', filename='img/Marché africain coloré et animé.png') }}"
+                alt="Expansion MarketPrice" class="img-fluid rounded-5 shadow-2xl">
+            <div class="position-absolute top-50 start-50 translate-middle">
+                <div class="bg-white p-4 rounded-circle shadow-lg"
+                    style="width: 80px; height: 80px; display: grid; place-items: center;">
+                    <i class="bi bi-play-fill text-accent fs-1"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA final -->
+<div class="py-5 mb-5">
+    <div class="card border-0 rounded-5 shadow-2xl position-relative overflow-hidden p-0"
+        style="background: linear-gradient(135deg, var(--primary-color) 0%, #064e3b 100%);">
+        <!-- Decoration elements -->
+        <div class="position-absolute top-0 end-0 translate-middle bg-white opacity-10 rounded-circle"
+            style="width: 400px; height: 400px; margin-right: -100px; margin-top: -100px;"></div>
+        <div class="position-absolute bottom-0 start-0 translate-middle bg-secondary opacity-20 rounded-circle"
+            style="width: 250px; height: 250px; margin-left: -50px; margin-bottom: -50px;"></div>
+
+        <div class="card-body p-5 py-lg-6 text-center text-white position-relative z-1">
+            <div class="mb-4 d-inline-block">
+                <i class="bi bi-shield-check display-3 text-secondary opacity-75"></i>
+            </div>
+            <h2 class="display-5 fw-black mb-3">Ensemble pour un Marché Transparent</h2>
+            <p class="text-white text-opacity-75 mb-5 fs-5 mx-auto" style="max-width: 700px;">
+                Que vous soyez commerçant, décideur ou chef de famille, MarketPrice est votre outil indispensable pour
+                une maîtrise parfaite de votre économie.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-4">
+                <a href="{{ url_for('main.prix') }}"
+                    class="btn btn-secondary btn-lg rounded-pill px-5 fw-bold shadow-lg transform-hover">
+                    <i class="bi bi-grid-search me-2"></i>Consulter les prix
+                </a>
+                <a href="{{ url_for('main.contact') }}"
+                    class="btn btn-outline-light btn-lg rounded-pill px-5 fw-bold transform-hover">
+                    <i class="bi bi-chat-dots me-2"></i>Nous contacter
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
