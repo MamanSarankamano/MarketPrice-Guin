@@ -28,23 +28,27 @@
     <!-- Sidebar Filters -->
     <div class="col-lg-3">
         <div class="sidebar-filters mb-4">
-            <h6 class="sidebar-title">Liste des préfectures</h6>
+            <h6 class="sidebar-title">Liste des régions</h6>
             <div class="d-flex flex-column">
                 <a href="{{ url_for('main.prix', region='Toutes') }}"
                     class="sidebar-link {% if request.args.get('region') == 'Toutes' %}active{% endif %}">TOUTES LES
                     RÉGIONS</a>
                 <a href="{{ url_for('main.prix', region='Conakry') }}"
                     class="sidebar-link {% if request.args.get('region') == 'Conakry' %}active{% endif %}">CONAKRY</a>
-                <a href="{{ url_for('main.prix', region='Coyah') }}"
-                    class="sidebar-link {% if request.args.get('region') == 'Coyah' %}active{% endif %}">COYAH</a>
+                <a href="{{ url_for('main.prix', region='Boké') }}"
+                    class="sidebar-link {% if request.args.get('region') == 'Boké' %}active{% endif %}">BOKÉ</a>
                 <a href="{{ url_for('main.prix', region='Kindia') }}"
                     class="sidebar-link {% if request.args.get('region') == 'Kindia' or not request.args.get('region') %}active{% endif %}">KINDIA</a>
-                <a href="{{ url_for('main.prix', region='Dubreka') }}"
-                    class="sidebar-link {% if request.args.get('region') == 'Dubreka' %}active{% endif %}">DUBREKA</a>
-                <a href="{{ url_for('main.prix', region='Forecariah') }}"
-                    class="sidebar-link {% if request.args.get('region') == 'Forecariah' %}active{% endif %}">FORECARIAH</a>
-                <a href="{{ url_for('main.prix', region='Telimele') }}"
-                    class="sidebar-link {% if request.args.get('region') == 'Telimele' %}active{% endif %}">TELIMELE</a>
+                <a href="{{ url_for('main.prix', region='Mamou') }}"
+                    class="sidebar-link {% if request.args.get('region') == 'Mamou' %}active{% endif %}">MAMOU</a>
+                <a href="{{ url_for('main.prix', region='Faranah') }}"
+                    class="sidebar-link {% if request.args.get('region') == 'Faranah' %}active{% endif %}">FARANAH</a>
+                <a href="{{ url_for('main.prix', region='Kankan') }}"
+                    class="sidebar-link {% if request.args.get('region') == 'Kankan' %}active{% endif %}">KANKAN</a>
+                <a href="{{ url_for('main.prix', region='Labé') }}"
+                    class="sidebar-link {% if request.args.get('region') == 'Labé' %}active{% endif %}">LABÉ</a>
+                <a href="{{ url_for('main.prix', region='N\'Zérékoré') }}"
+                    class="sidebar-link {% if request.args.get('region') == 'N\'Zérékoré' %}active{% endif %}">NZÉRÉKORÉ</a>
                 <hr class="my-3 opacity-10">
                 <a href="{{ url_for('main.prix') }}" class="sidebar-link text-accent"><i
                         class="bi bi-arrow-left me-2"></i>Retour à la liste des régions</a>
