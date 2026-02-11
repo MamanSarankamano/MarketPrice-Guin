@@ -29,11 +29,21 @@ class APIClient:
             req_session = requests.Session()
             response = req_session.post(
                 f'{self.base_url}/auth/login',
-                json={'username': username, 'password': password, 'remember': remember}
+                json={'username': username, 'password': password, 'remember': remember},
+                timeout=10
             )
             
+            try:
+                data = response.json()
+            except ValueError:
+                print(f"Erreur API (Login): Réponse non-JSON reçue. Status: {response.status_code}")
+                print(f"Contenu: {response.text[:500]}...") # Log first 500 chars
+                return {'success': False, 'message': f'Erreur serveur ({response.status_code}): Réponse invalide'}, response.status_code, {}
+
             # Retourner le JSON, le status, ET les cookies
-            return response.json(), response.status_code, req_session.cookies.get_dict()
+            return data, response.status_code, req_session.cookies.get_dict()
+        except requests.exceptions.ConnectionError:
+            return {'success': False, 'message': 'Impossible de contacter le serveur backend. Vérifiez qu\'il est bien lancé sur le port 5000.'}, 503, {}
         except Exception as e:
             return {'success': False, 'message': f'Erreur de connexion au backend: {str(e)}'}, 500, {}
     
@@ -48,9 +58,20 @@ class APIClient:
                     'password': password,
                     'password_confirm': password_confirm,
                     'role': role
-                }
+                },
+                timeout=10
             )
-            return response.json(), response.status_code
+            
+            try:
+                data = response.json()
+            except ValueError:
+                print(f"Erreur API (Register): Réponse non-JSON reçue. Status: {response.status_code}")
+                print(f"Contenu: {response.text[:500]}...")
+                return {'success': False, 'message': f'Erreur serveur ({response.status_code}): Réponse invalide'}, response.status_code
+
+            return data, response.status_code
+        except requests.exceptions.ConnectionError:
+             return {'success': False, 'message': 'Impossible de contacter le serveur backend. Vérifiez qu\'il est bien lancé.'}, 503
         except Exception as e:
             return {'success': False, 'message': f'Erreur d\'inscription: {str(e)}'}, 500
     
@@ -70,10 +91,15 @@ class APIClient:
         try:
             response = requests.get(
                 f'{self.base_url}/api/produits',
-                cookies=self._get_cookies()
+                cookies=self._get_cookies(),
+                timeout=5
             )
             if response.status_code == 200:
-                return response.json(), response.status_code
+                try:
+                    return response.json(), response.status_code
+                except ValueError:
+                    print(f"Erreur API (Produits): JSON invalide. {response.text[:200]}")
+                    return [], 500
             return [], response.status_code
         except Exception as e:
             print(f"Erreur get_produits: {e}")
@@ -84,10 +110,14 @@ class APIClient:
         try:
             response = requests.get(
                 f'{self.base_url}/api/marches',
-                cookies=self._get_cookies()
+                cookies=self._get_cookies(),
+                timeout=5
             )
             if response.status_code == 200:
-                return response.json(), response.status_code
+                try:
+                    return response.json(), response.status_code
+                except ValueError:
+                    return [], 500
             return [], response.status_code
         except Exception as e:
             print(f"Erreur get_marches: {e}")
@@ -105,10 +135,14 @@ class APIClient:
             response = requests.get(
                 f'{self.base_url}/api/prix',
                 params=params,
-                cookies=self._get_cookies()
+                cookies=self._get_cookies(),
+                timeout=5
             )
             if response.status_code == 200:
-                return response.json(), response.status_code
+                try:
+                    return response.json(), response.status_code
+                except ValueError:
+                    return [], 500
             return [], response.status_code
         except Exception as e:
             print(f"Erreur get_prix: {e}")
@@ -119,10 +153,14 @@ class APIClient:
         try:
             response = requests.get(
                 f'{self.base_url}/api/statistiques',
-                cookies=self._get_cookies()
+                cookies=self._get_cookies(),
+                timeout=5
             )
             if response.status_code == 200:
-                return response.json(), response.status_code
+                try:
+                    return response.json(), response.status_code
+                except ValueError:
+                    return {}, 500
             return {}, response.status_code
         except Exception as e:
             print(f"Erreur get_statistiques: {e}")
@@ -138,10 +176,14 @@ class APIClient:
             response = requests.get(
                 f'{self.base_url}/api/comparaison',
                 params=params,
-                cookies=self._get_cookies()
+                cookies=self._get_cookies(),
+                timeout=5
             )
             if response.status_code == 200:
-                return response.json(), response.status_code
+                try:
+                    return response.json(), response.status_code
+                except ValueError:
+                    return [], 500
             return [], response.status_code
         except Exception as e:
             print(f"Erreur get_comparaison: {e}")
@@ -159,9 +201,16 @@ class APIClient:
                     'date': date,
                     'notes': notes
                 },
-                cookies=self._get_cookies()
+                cookies=self._get_cookies(),
+                timeout=10
             )
-            return response.json(), response.status_code
+            
+            try:
+                return response.json(), response.status_code
+            except ValueError:
+                return {'success': False, 'message': f'Erreur serveur ({response.status_code}): Réponse invalide'}, response.status_code
+        except requests.exceptions.ConnectionError:
+            return {'success': False, 'message': 'Impossible de contacter le serveur backend'}, 503
         except Exception as e:
             return {'success': False, 'message': f'Erreur: {str(e)}'}, 500
 

@@ -2,223 +2,111 @@
 
 Plateforme nationale de suivi, d'analyse et de prédiction des prix des denrées alimentaires en République de Guinée.
 
-## 📋 Description
+---
 
-MarketPrice Guinée est une application web développée pour répondre au problème d'instabilité des prix des denrées alimentaires sur les marchés locaux guinéens. La plateforme permet de :
+## ✅ ÉTAT DU PROJET : OPÉRATIONNEL
 
-- Collecter et centraliser les données de prix
-- Visualiser l'évolution des prix avec des graphiques interactifs
-- Comparer les prix entre différents marchés
-- Générer des rapports d'analyse
-- Prédire les tendances de prix
+Le projet est composé de deux parties qui fonctionnent ensemble :
+- **Backend (API)** : Gestion des données, base de données, authentification.
+- **Frontend (Web)** : Interface utilisateur moderne (Glassmorphism).
 
-## ⚠️ IMPORTANT - AUDIT FRONTEND/BACKEND (2026-02-10)
-
-**🚨 ATTENTION:** Le frontend et le backend sont actuellement **INCOMPATIBLES** et nécessitent des corrections avant utilisation.
-
-### Problème identifié
-Le backend est configuré comme une **API JSON pure**, tandis que le frontend utilise des **formulaires HTML classiques**. Cette incompatibilité empêche l'authentification et la communication entre les deux composants.
-
-### Documentation complète disponible
-
-📚 **Commencez par lire:** `APERCU_RAPIDE.md` (2 minutes)
-
-Puis consultez selon vos besoins:
-
-| Document | Description | Temps |
-|----------|-------------|-------|
-| **INDEX.md** | Guide de navigation de toute la documentation | 5 min |
-| **RESUME_VISUEL.md** | Vue d'ensemble graphique de l'audit | 5 min |
-| **RAPPORT_AUDIT_FRONTEND_BACKEND.md** | Analyse détaillée des problèmes | 20 min |
-| **SOLUTION_INTEGRATION.md** | Code complet des solutions | 30 min |
-| **CHECKLIST_INTEGRATION.md** | Plan d'action avec checkboxes | 10 min |
-| **frontend/README.md** | Documentation du frontend | 15 min |
-
-### Solutions proposées
-
-**Option 1 - Rapide (2-3 heures):** Modification AJAX des formulaires  
-**Option 2 - Complète (6-8 heures):** Serveur Flask frontend (Recommandé)  
-**Option 3 - Long terme (2-3 semaines):** Migration vers SPA (React/Vue)
-
-➡️ **Tout le code nécessaire est fourni dans `SOLUTION_INTEGRATION.md`**
-
-### État actuel
-
-- ✅ **Backend (BACKEND/):** Fonctionnel - API JSON complète
-- ❌ **Frontend (frontend/):** Non fonctionnel - Nécessite corrections
-- ❌ **Intégration:** Impossible sans modifications
-
-**Pour démarrer rapidement:** Suivez `CHECKLIST_INTEGRATION.md`
+Les deux composants sont maintenant **100% compatibles** et configurés pour fonctionner ensemble.
 
 ---
 
-## 🚀 Installation
+## 🚀 DÉMARRAGE RAPIDE
 
-### Prérequis
+Pour lancer l'application, vous devez ouvrir **deux terminaux**.
 
-- Python 3.8 ou supérieur
-- pip (gestionnaire de paquets Python)
+### 1. Démarrer le Backend
 
-### Étapes d'installation
-
-1. **Cloner le projet** (ou télécharger les fichiers)
-
-2. **Créer un environnement virtuel**
+Dans le premier terminal :
 
 ```bash
-python -m venv venv
-```
-
-3. **Activer l'environnement virtuel**
-
-Sur Windows :
-```bash
-venv\Scripts\activate
-```
-
-Sur Linux/Mac :
-```bash
-source venv/bin/activate
-```
-
-4. **Installer les dépendances**
-
-```bash
-pip install -r requirements.txt
-```
-
-5. **Initialiser la base de données**
-
-```bash
-python scripts/init_data.py
-```
-
-Cette commande créera :
-- Les produits de base (riz, huile, oignon, etc.)
-- Les marchés de référence (Madina, Niger, Cosa, etc.)
-- Un utilisateur admin par défaut (username: `admin`, password: `admin123`)
-
-6. **Créer un fichier `.env`** (optionnel)
-
-```env
-SECRET_KEY=votre-cle-secrete-ici
-DATABASE_URL=sqlite:///marketprice.db
-```
-
-## 🏃 Exécution
-
-Pour lancer l'application :
-
-```bash
+cd BACKEND
 python run.py
 ```
 
-L'application sera accessible à l'adresse : `http://localhost:5000`
+*Attendez de voir :* `✅ CORS configuré pour le frontend sur le port 3000`
 
-## 📁 Structure du projet
+### 2. Démarrer le Frontend
 
-```
-Projet_python_groupe7/
-├── app/
-│   ├── __init__.py          # Configuration Flask
-│   ├── models.py            # Modèles de données (User, Produit, Marche, PriceEntry)
-│   ├── routes.py            # Routes principales
-│   ├── auth.py              # Authentification
-│   ├── api.py               # API REST
-│   ├── templates/           # Templates HTML
-│   └── static/              # Fichiers statiques (CSS, JS)
-├── scraper/
-│   ├── __init__.py
-│   └── web_scraper.py       # Module de scraping web
-├── scripts/
-│   └── init_data.py         # Script d'initialisation
-├── data/                    # Données collectées
-├── requirements.txt          # Dépendances Python
-├── run.py                   # Point d'entrée
-└── README.md                # Ce fichier
+Dans le second terminal :
+
+```bash
+cd frontend
+python run.py
 ```
 
-## 🎯 Fonctionnalités
+*Attendez de voir :* `* Running on http://0.0.0.0:3000`
 
-### Fonctionnalités principales
+### 3. Utiliser l'application
 
-- ✅ **Inscription et authentification** des utilisateurs
-- ✅ **Saisie manuelle** des prix par produit, marché et date
-- ✅ **Tableau de bord** avec statistiques
-- ✅ **Visualisation** des prix avec graphiques interactifs (Plotly)
-- ✅ **Comparaison** des prix entre marchés
-- ✅ **Génération de rapports** au format Excel
-- ✅ **API REST** pour l'accès aux données
+Ouvrez votre navigateur à l'adresse : **http://localhost:3000**
 
-### Fonctionnalités à venir
+---
 
-- ⏳ Module de prédiction des prix (ML)
-- ⏳ Système de validation communautaire
-- ⏳ Alertes sur les variations importantes
-- ⏳ Web scraping automatique
-- ⏳ Application mobile
+## 📋 Description
 
-## 👥 Utilisateurs
+MarketPrice Guinée permet de :
+- Collecter et centraliser les données de prix
+- Visualiser l'évolution des prix avec des graphiques interactifs
+- Comparer les prix entre différents marchés (Madina, Niger, Cosa, Km36, etc.)
+- Générer des rapports d'analyse
+- Prédire les tendances de prix
 
-### Types de comptes
+## 📂 Structure du projet
 
-- **user** : Utilisateur standard
-- **contributor** : Contributeur actif
-- **ong** : ONG / Institution
-- **admin** : Administrateur
+```
+ProjetG7/
+├── BACKEND/                  # API Flask + Base de données
+│   ├── app/
+│   │   ├── api.py           # Routes API
+│   │   ├── auth.py          # Authentification
+│   │   └── models.py        # Modèles BD
+│   └── run.py               # Point d'entrée Backend
+│
+├── frontend/                 # Serveur Web Flask (Interface)
+│   ├── app/
+│   │   ├── routes.py        # Routes Web
+│   │   └── api_client.py    # Client API
+│   ├── MarketPrice-Guin-e/  # Fichiers sources Design
+│   │   └── app/templates/   # Fichiers HTML
+│   └── run.py               # Point d'entrée Frontend
+│
+└── test_integration.py       # Script de vérification automatique
+```
 
-## 🔧 Configuration
+## 🛠️ Installation initiale
 
-### Base de données
+Si vous venez de récupérer le projet :
 
-Par défaut, l'application utilise SQLite. Pour utiliser PostgreSQL ou MySQL, modifiez la variable `DATABASE_URL` dans le fichier `.env`.
+1.  **Cloner le dépôt**
+2.  **Créer un environnement virtuel** : `python -m venv venv`
+3.  **Activer l'environnement** : `venv\Scripts\activate` (Windows) ou `source venv/bin/activate` (Linux/Mac)
+4.  **Installer les dépendances** :
+    ```bash
+    cd BACKEND && pip install -r requirements.txt
+    cd ../frontend && pip install -r requirements.txt
+    ```
 
-### Sécurité
+## 🧪 Tests
 
-⚠️ **Important** : Changez le `SECRET_KEY` en production et le mot de passe de l'utilisateur admin par défaut.
+Pour vérifier que tout fonctionne correctement, lancez le script de test automatique :
 
-## 📊 Données
+```bash
+python test_integration.py
+```
 
-### Produits suivis
+## 👥 Accès
 
-- Riz
-- Huile de palme
-- Oignon
-- Pomme de terre
-- Manioc
-- Fonio
-- Tomate
-- Arachide
-- Sucre
-- Sel
-
-### Marchés couverts
-
-- Marché de Madina (Conakry)
-- Marché du Niger (Conakry)
-- Marché de Cosa (Conakry)
-- Marché de Km36 (Kindia)
-- Marché central de Kankan
-- Marché central de Labé
-- Marché central de N'Zérékoré
-
-## 🤝 Contribution
-
-Pour contribuer au projet :
-
-1. Ajoutez des prix via l'interface de saisie
-2. Validez les données existantes
-3. Signalez les erreurs ou suggestions
+-   **Frontend** : http://localhost:3000
+-   **Backend API** : http://localhost:5000
 
 ## 📝 Licence
 
 Ce projet est développé dans le cadre d'un projet académique pour la République de Guinée.
 
-## 📧 Contact
-
-Pour toute question ou suggestion, contactez l'équipe du projet.
-
 ---
 
 **MarketPrice Guinée** - Données transparentes pour une meilleure économie locale 🇬🇳
-

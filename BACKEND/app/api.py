@@ -79,11 +79,17 @@ def get_prix():
 
     return jsonify([{
         'id': e.id,
-        'produit': e.produit.nom if e.produit else None,
-        'marche': e.marche.nom if e.marche else None,
-        'ville': e.marche.ville if e.marche else None,
+        'produit': {
+            'id': e.produit.id if e.produit else None,
+            'nom': e.produit.nom if e.produit else None,
+            'unite': e.produit.unite if e.produit else None
+        },
+        'marche': {
+            'id': e.marche.id if e.marche else None,
+            'nom': e.marche.nom if e.marche else None,
+            'ville': e.marche.ville if e.marche else None
+        },
         'prix': e.prix,
-        'unite': e.produit.unite if e.produit else None,
         'devise': 'GNF',
         'date': e.date.isoformat(),
         'source': e.source
@@ -118,7 +124,7 @@ def get_comparaison():
     placeholders = ','.join(f':m{i}' for i in range(len(marche_ids)))
     sql = f"""
     SELECT pe.id, pe.produit_id, pe.marche_id, pe.prix, pe.date,
-           m.nom AS marche_nom, m.ville AS marche_ville, p.unite AS produit_unite
+           m.nom AS marche_nom, m.ville AS marche_ville, p.nom AS produit_nom, p.unite AS produit_unite
     FROM (
       SELECT *, ROW_NUMBER() OVER (PARTITION BY marche_id ORDER BY date DESC) AS rn
       FROM price_entries
@@ -138,17 +144,27 @@ def get_comparaison():
         rows = res.fetchall()
         for r in rows:
             comparison_data.append({
-                'marche': r['marche_nom'],
-                'marche_id': r['marche_id'],
-                'ville': r['marche_ville'],
-                'prix': r['prix'],
-                'unite': r['produit_unite'],
+                'marche': {
+                    'id': r.marche_id,
+                    'nom': r.marche_nom,
+                    'ville': r.marche_ville
+                },
+                'produit': {
+                    'id': r.produit_id,
+                    'nom': r.produit_nom,
+                    'unite': r.produit_unite
+                },
+                'prix': r.prix,
                 'devise': 'GNF',
-                'date': getattr(r['date'], 'isoformat', lambda: r['date'])()
+                'date': getattr(r.date, 'isoformat', lambda: r.date)()
             })
     except (KeyError, TypeError) as e:
+        import traceback
+        traceback.print_exc()
         return jsonify({'error': 'Erreur de données dans la réponse'}), 500
     except Exception:
+        import traceback
+        traceback.print_exc()
         return jsonify({'error': 'Erreur interne lors de la récupération des données'}), 500
 
     return jsonify(comparison_data)
@@ -203,6 +219,7 @@ def ajouter_prix():
 
 
 @api_bp.route('/statistiques')
+@cache.cached(timeout=60)
 def get_statistiques():
     """API pour obtenir des statistiques générales"""
     total_produits = Produit.query.count()
@@ -280,13 +297,20 @@ def get_dashboard():
     recent_entries = PriceEntry.query.options(
         selectinload(PriceEntry.produit),
         selectinload(PriceEntry.marche)
-    ).order_by(PriceEntry.created_at.desc()).limit(10).all()
+    ).order_by(PriceEntry.date.desc(), PriceEntry.created_at.desc()).limit(10).all()
 
     entries_data = [{
         'id': e.id,
-        'produit': e.produit.nom if e.produit else None,
-        'marche': e.marche.nom if e.marche else None,
-        'ville': e.marche.ville if e.marche else None,
+        'produit': {
+            'id': e.produit.id if e.produit else None,
+            'nom': e.produit.nom if e.produit else None,
+            'unite': e.produit.unite if e.produit else None
+        },
+        'marche': {
+            'id': e.marche.id if e.marche else None,
+            'nom': e.marche.nom if e.marche else None,
+            'ville': e.marche.ville if e.marche else None
+        },
         'prix': e.prix,
         'date': e.date.isoformat() if e.date else None,
         'source': e.source

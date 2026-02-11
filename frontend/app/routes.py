@@ -16,16 +16,37 @@ def create_mock_user():
     if 'user' in session:
         class MockUser:
             is_authenticated = True
+            is_active = True
+            is_anonymous = False
             username = session['user'].get('username', '')
+            email = session['user'].get('email', '')
             role = session['user'].get('role', 'user')
             id = session['user'].get('id', 0)
+            reputation = session['user'].get('reputation', 0)
+            
+            def get_id(self):
+                return str(self.id)
+                
+            def has_role(self, role_name):
+                return self.role == role_name
+                
         return MockUser()
     
     class AnonymousUser:
         is_authenticated = False
+        is_active = False
+        is_anonymous = True
         username = ''
+        email = ''
         role = ''
         id = 0
+        
+        def get_id(self):
+            return None
+            
+        def has_role(self, role_name):
+            return False
+            
     return AnonymousUser()
 
 # Context processor pour rendre current_user disponible dans tous les templates
@@ -40,86 +61,95 @@ def inject_user():
 @main_bp.route('/')
 def index():
     """Page d'accueil"""
-    # Récupérer les stats et les dernières entrées via le dashboard
-    try:
-        response = api_client.get_dashboard()
-        data = response[0] if isinstance(response, tuple) else response
-        stats = {
-            'total_produits': data.get('total_produits', 0),
-            'total_marches': data.get('total_marches', 0),
-            'total_entries': data.get('total_entries', 0)
-        }
-        recent_data = data.get('recent_entries', [])
-    except:
-        stats = {}
+    # Récupérer les stats et les dernières entrées
+    stats, _ = api_client.get_statistiques()
+    recent_data, _ = api_client.get_prix()
+    
+    if not isinstance(recent_data, list):
         recent_data = []
 
-    # Mocking for template compatibility
+    # Mocking for template compatibility (dot notation)
     class MockEntry:
         def __init__(self, d):
-            self.produit = type('P', (), {'nom': d.get('produit', ''), 'id': 0, 'unite': d.get('unite', 'kg')})()
-            self.marche = type('M', (), {'nom': d.get('marche', ''), 'ville': d.get('ville', '')})()
+            p_data = d.get('produit', {})
+            m_data = d.get('marche', {})
+            self.produit = type('P', (), {
+                'nom': p_data.get('nom', d.get('produit', '')), 
+                'id': p_data.get('id', 0), 
+                'unite': p_data.get('unite', d.get('unite', 'kg'))
+            })()
+            self.marche = type('M', (), {
+                'nom': m_data.get('nom', d.get('marche', '')), 
+                'ville': m_data.get('ville', d.get('ville', ''))
+            })()
             self.prix = d.get('prix', 0)
             from datetime import datetime
+            date_val = d.get('date', '')
             try:
-                self.date = datetime.fromisoformat(d.get('date', '').replace('Z', '+00:00'))
+                if isinstance(date_val, str):
+                    self.date = datetime.fromisoformat(date_val.replace('Z', '+00:00'))
+                else:
+                    self.date = date_val
             except:
                 self.date = datetime.now()
 
-    recent_entries = [MockEntry(e) for e in recent_data]
-    return render_template('index.html', stats=stats, recent_entries=recent_entries)
+    recent_entries = [MockEntry(e) for e in recent_data[:8]]
+    return render_template('index.html', recent_entries=recent_entries, **(stats or {}))
 
 @main_bp.route('/prix')
 def prix():
     """Page des prix"""
-    region = request.args.get('region')
+    region = request.args.get('region', 'Conakry')
     produit_id = request.args.get('produit_id', type=int)
 
-    # Récupérer TOUS les prix du système
-    entries, _ = api_client.get_prix()
+    # Récupérer les données
+    entries, _ = api_client.get_prix(produit_id=produit_id)
     produits, _ = api_client.get_produits()
     
     # Filtrage manuel par région si nécessaire
+    filtered_entries = entries if entries else []
     if region and region.lower() != 'toutes':
-        entries = [e for e in entries if e.get('ville', '').lower() == region.lower()]
-    
-    # Filtrage par produit
-    if produit_id:
-        entries = [e for e in entries if e.get('produit_id') == produit_id]
+        filtered_entries = [e for e in filtered_entries if e.get('ville', '').lower() == region.lower()]
 
     class MockEntry:
         def __init__(self, data):
             self.id = data.get('id')
             self.prix = data.get('prix', 0)
-            self.date_str = data.get('date', '')
+            p_data = data.get('produit', {})
+            m_data = data.get('marche', {})
             
             class MockProduit:
-                nom = data.get('produit', '')
-                unite = data.get('unite', 'kg')
-                id = data.get('produit_id', 0)
+                nom = p_data.get('nom', data.get('produit', ''))
+                unite = p_data.get('unite', data.get('unite', 'kg'))
+                id = p_data.get('id', data.get('produit_id', 0))
             self.produit = MockProduit()
             
             class MockMarche:
-                nom = data.get('marche', '')
-                ville = data.get('ville', '')
-                id = data.get('marche_id', 0)
+                nom = m_data.get('nom', data.get('marche', ''))
+                ville = m_data.get('ville', data.get('ville', ''))
+                id = m_data.get('id', data.get('marche_id', 0))
             self.marche = MockMarche()
             
             from datetime import datetime
+            date_val = data.get('date', '')
             try:
-                self.date = datetime.fromisoformat(self.date_str.replace('Z', '+00:00'))
+                if isinstance(date_val, str):
+                    self.date = datetime.fromisoformat(date_val.replace('Z', '+00:00'))
+                else:
+                    self.date = date_val
             except:
                 self.date = datetime.now()
     
-    mock_entries = [MockEntry(e) for e in entries]
+    mock_entries = [MockEntry(e) for e in filtered_entries]
     
-    class MockProduit:
-        def __init__(self, data):
-            self.id = data.get('id')
-            self.nom = data.get('nom', '')
-            self.unite = data.get('unite', 'kg')
+    # Mock produits pour les filtres
+    class MockProduitObj:
+        def __init__(self, d):
+            self.id = d.get('id')
+            self.nom = d.get('nom', '')
+            self.unite = d.get('unite', 'kg')
     
-    mock_produits = [MockProduit(p) for p in produits]
+    mock_produits = [MockProduitObj(p) for p in (produits if produits else [])]
     
     return render_template('prix.html', entries=mock_entries, produits=mock_produits, produit_id=produit_id)
 
@@ -129,27 +159,24 @@ def comparaison():
     produits, _ = api_client.get_produits()
     marches, _ = api_client.get_marches()
     
-    # Mock objects
     class MockProduit:
-        def __init__(self, data):
-            self.id = data.get('id')
-            self.nom = data.get('nom', '')
-            self.categorie = data.get('categorie', '')
-            self.unite = data.get('unite', 'kg')
+        def __init__(self, d):
+            self.id = d.get('id')
+            self.nom = d.get('nom', '')
+            self.categorie = d.get('categorie', '')
+            self.unite = d.get('unite', 'kg')
     
     class MockMarche:
-        def __init__(self, data):
-            self.id = data.get('id')
-            self.nom = data.get('nom', '')
-            self.ville = data.get('ville', '')
-            self.region = data.get('region', '')
+        def __init__(self, d):
+            self.id = d.get('id')
+            self.nom = d.get('nom', '')
+            self.ville = d.get('ville', '')
+            self.region = d.get('region', '')
     
-    mock_produits = [MockProduit(p) for p in produits]
-    mock_marches = [MockMarche(m) for m in marches]
+    mock_produits = [MockProduit(p) for p in (produits if produits else [])]
+    mock_marches = [MockMarche(m) for m in (marches if marches else [])]
     
-    return render_template('comparaison.html', 
-                         produits=mock_produits, 
-                         marches=mock_marches)
+    return render_template('comparaison.html', produits=mock_produits, marches=mock_marches)
 
 @main_bp.route('/about')
 def about():
@@ -180,20 +207,19 @@ def saisie():
     produits, _ = api_client.get_produits()
     marches, _ = api_client.get_marches()
     
-    # Mock objects
     class MockProduit:
-        def __init__(self, data):
-            self.id = data.get('id')
-            self.nom = data.get('nom', '')
+        def __init__(self, d):
+            self.id = d.get('id')
+            self.nom = d.get('nom', '')
     
     class MockMarche:
-        def __init__(self, data):
-            self.id = data.get('id')
-            self.nom = data.get('nom', '')
-            self.ville = data.get('ville', '')
+        def __init__(self, d):
+            self.id = d.get('id')
+            self.nom = d.get('nom', '')
+            self.ville = d.get('ville', '')
     
-    mock_produits = [MockProduit(p) for p in produits]
-    mock_marches = [MockMarche(m) for m in marches]
+    mock_produits = [MockProduit(p) for p in (produits if produits else [])]
+    mock_marches = [MockMarche(m) for m in (marches if marches else [])]
     
     return render_template('saisie.html', produits=mock_produits, marches=mock_marches)
 
@@ -244,21 +270,13 @@ def login():
         password = request.form.get('password')
         remember = request.form.get('remember') == 'on'
         
-        # Le client API retourne maintenant aussi les cookies
         result, status, cookies = api_client.login(username, password, remember)
         
         if result.get('success'):
-            # Stocker les infos utilisateur
             session['user'] = result.get('user')
             session.permanent = remember
-            
-            # 🚨 CRITIQUE: Stocker les cookies de session du BACKEND
-            # pour que l'API sache qui est cet utilisateur lors des prochaines requêtes
             session['backend_cookies'] = cookies
-            
             flash(result.get('message', 'Connexion réussie'), 'success')
-            
-            # Rediriger vers la page demandée ou le dashboard
             next_page = request.args.get('next')
             return redirect(next_page or url_for('main.dashboard'))
         else:
@@ -289,10 +307,7 @@ def register():
 @auth_bp.route('/logout')
 def logout():
     """Déconnexion"""
-    # Appel logout au backend avec les cookies actuels
     api_client.logout()
-    
-    # Nettoyage complet
     session.clear()
     flash('Vous avez été déconnecté avec succès.', 'info')
     return redirect(url_for('main.index'))
