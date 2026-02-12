@@ -159,6 +159,24 @@ def comparaison():
     produits, _ = api_client.get_produits()
     marches, _ = api_client.get_marches()
     
+    # Récupérer les paramètres de la requête
+    produit_id = request.args.get('produit_id')
+    marche_ids = request.args.getlist('marche_ids')
+    
+    comparison_data = []
+    submitted = False
+    selected_produit = None
+    
+    # Si un produit est sélectionné, récupérer les données de comparaison
+    if produit_id:
+        submitted = True
+        # Fetch comparison data
+        comparison_data, _ = api_client.get_comparaison(produit_id, marche_ids)
+        
+        # Trouver le produit sélectionné pour l'affichage (image, nom)
+        if produits:
+            selected_produit = next((p for p in produits if str(p.get('id')) == str(produit_id)), None)
+    
     class MockProduit:
         def __init__(self, d):
             self.id = d.get('id')
@@ -172,11 +190,46 @@ def comparaison():
             self.nom = d.get('nom', '')
             self.ville = d.get('ville', '')
             self.region = d.get('region', '')
+            
+    class MockComparisonEntry:
+        def __init__(self, d):
+            # Aplatir la structure pour le template
+            marche_data = d.get('marche', {})
+            self.marche = marche_data.get('nom', 'Inconnu')
+            self.ville = marche_data.get('ville', '')
+            self.prix = d.get('prix', 0)
+            
+            from datetime import datetime
+            date_val = d.get('date', '')
+            try:
+                if isinstance(date_val, str):
+                    self.date = datetime.fromisoformat(date_val.replace('Z', '+00:00'))
+                else:
+                    self.date = date_val
+            except:
+                self.date = datetime.now()
     
     mock_produits = [MockProduit(p) for p in (produits if produits else [])]
     mock_marches = [MockMarche(m) for m in (marches if marches else [])]
     
-    return render_template('comparaison.html', produits=mock_produits, marches=mock_marches)
+    processed_comparison_data = []
+    if comparison_data:
+        processed_comparison_data = [MockComparisonEntry(d) for d in comparison_data]
+    
+    # Conversion des IDs pour la pré-sélection dans le template
+    current_produit_id = int(produit_id) if produit_id else None
+    current_marche_ids = [int(m) for m in marche_ids]
+    
+    current_produit_obj = MockProduit(selected_produit) if selected_produit else None
+    
+    return render_template('comparaison.html', 
+                           produits=mock_produits, 
+                           marches=mock_marches,
+                           comparison_data=processed_comparison_data,
+                           submitted=submitted,
+                           produit_id=current_produit_id,
+                           marche_ids=current_marche_ids,
+                           produit=current_produit_obj)
 
 @main_bp.route('/about')
 def about():
