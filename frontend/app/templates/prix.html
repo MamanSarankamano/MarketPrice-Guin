@@ -31,24 +31,24 @@
             <h6 class="sidebar-title">Liste des régions</h6>
             <div class="d-flex flex-column">
                 <a href="{{ url_for('main.prix', region='Toutes') }}"
-                    class="sidebar-link {% if request.args.get('region') == 'Toutes' %}active{% endif %}">TOUTES LES
-                    RÉGIONS</a>
+                    class="sidebar-link {% if request.args.get('region') == 'Toutes' or not request.args.get('region') %}active{% endif %}">TOUTES
+                    LES RÉGIONS</a>
                 <a href="{{ url_for('main.prix', region='Conakry') }}"
                     class="sidebar-link {% if request.args.get('region') == 'Conakry' %}active{% endif %}">CONAKRY</a>
-                <a href="{{ url_for('main.prix', region='Boké') }}"
-                    class="sidebar-link {% if request.args.get('region') == 'Boké' %}active{% endif %}">BOKÉ</a>
+                <a href="{{ url_for('main.prix', region='Boke') }}"
+                    class="sidebar-link {% if request.args.get('region') == 'Boke' %}active{% endif %}">BOKÉ</a>
                 <a href="{{ url_for('main.prix', region='Kindia') }}"
-                    class="sidebar-link {% if request.args.get('region') == 'Kindia' or not request.args.get('region') %}active{% endif %}">KINDIA</a>
+                    class="sidebar-link {% if request.args.get('region') == 'Kindia' %}active{% endif %}">KINDIA</a>
                 <a href="{{ url_for('main.prix', region='Mamou') }}"
                     class="sidebar-link {% if request.args.get('region') == 'Mamou' %}active{% endif %}">MAMOU</a>
                 <a href="{{ url_for('main.prix', region='Faranah') }}"
                     class="sidebar-link {% if request.args.get('region') == 'Faranah' %}active{% endif %}">FARANAH</a>
                 <a href="{{ url_for('main.prix', region='Kankan') }}"
                     class="sidebar-link {% if request.args.get('region') == 'Kankan' %}active{% endif %}">KANKAN</a>
-                <a href="{{ url_for('main.prix', region='Labé') }}"
-                    class="sidebar-link {% if request.args.get('region') == 'Labé' %}active{% endif %}">LABÉ</a>
-                <a href="{{ url_for('main.prix', region='N\'Zérékoré') }}"
-                    class="sidebar-link {% if request.args.get('region') == 'N\'Zérékoré' %}active{% endif %}">NZÉRÉKORÉ</a>
+                <a href="{{ url_for('main.prix', region='Labe') }}"
+                    class="sidebar-link {% if request.args.get('region') == 'Labe' %}active{% endif %}">LABÉ</a>
+                <a href="{{ url_for('main.prix', region='Nzerekore') }}"
+                    class="sidebar-link {% if request.args.get('region') == 'Nzerekore' %}active{% endif %}">NZÉRÉKORÉ</a>
                 <hr class="my-3 opacity-10">
                 <a href="{{ url_for('main.prix') }}" class="sidebar-link text-accent"><i
                         class="bi bi-arrow-left me-2"></i>Retour à la liste des régions</a>
@@ -79,7 +79,7 @@
     <!-- Main Content -->
     <div class="col-lg-9">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            {% set active_region = request.args.get('region', 'KINDIA') %}
+            {% set active_region = request.args.get('region', 'Toutes les régions') %}
             <h4 class="fw-bold mb-0">Liste générale des prix plafonds ({{ active_region|upper }})</h4>
             <span class="badge bg-white text-dark border px-3 py-2 rounded-pill shadow-sm">
                 <span class="text-accent fw-bold">{{ entries|length }}</span> relevés trouvés

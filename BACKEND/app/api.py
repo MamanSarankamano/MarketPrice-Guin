@@ -87,7 +87,8 @@ def get_prix():
         'marche': {
             'id': e.marche.id if e.marche else None,
             'nom': e.marche.nom if e.marche else None,
-            'ville': e.marche.ville if e.marche else None
+            'ville': e.marche.ville if e.marche else None,
+            'region': e.marche.region if e.marche else None
         },
         'prix': e.prix,
         'devise': 'GNF',

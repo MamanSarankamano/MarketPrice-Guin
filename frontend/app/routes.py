@@ -99,7 +99,7 @@ def index():
 @main_bp.route('/prix')
 def prix():
     """Page des prix"""
-    region = request.args.get('region', 'Conakry')
+    region = request.args.get('region')
     produit_id = request.args.get('produit_id', type=int)
 
     # Récupérer les données
@@ -109,7 +109,8 @@ def prix():
     # Filtrage manuel par région si nécessaire
     filtered_entries = entries if entries else []
     if region and region.lower() != 'toutes':
-        filtered_entries = [e for e in filtered_entries if e.get('ville', '').lower() == region.lower()]
+        # On compare avec la région du marché
+        filtered_entries = [e for e in filtered_entries if e.get('marche', {}).get('region', '').lower() == region.lower()]
 
     class MockEntry:
         def __init__(self, data):
@@ -119,22 +120,23 @@ def prix():
             m_data = data.get('marche', {})
             
             class MockProduit:
-                nom = p_data.get('nom', data.get('produit', ''))
-                unite = p_data.get('unite', data.get('unite', 'kg'))
-                id = p_data.get('id', data.get('produit_id', 0))
+                nom = p_data.get('nom', 'Produit inconnu')
+                unite = p_data.get('unite', 'unité')
+                id = p_data.get('id', 0)
             self.produit = MockProduit()
             
             class MockMarche:
-                nom = m_data.get('nom', data.get('marche', ''))
-                ville = m_data.get('ville', data.get('ville', ''))
-                id = m_data.get('id', data.get('marche_id', 0))
+                nom = m_data.get('nom', 'Marché inconnu')
+                ville = m_data.get('ville', '')
+                region = m_data.get('region', '')
+                id = m_data.get('id', 0)
             self.marche = MockMarche()
             
             from datetime import datetime
             date_val = data.get('date', '')
             try:
                 if isinstance(date_val, str):
-                    self.date = datetime.fromisoformat(date_val.replace('Z', '+00:00'))
+                    self.date = datetime.fromisoformat(date_val.split('T')[0])
                 else:
                     self.date = date_val
             except:
@@ -156,9 +158,53 @@ def prix():
 @main_bp.route('/comparaison')
 def comparaison():
     """Page de comparaison"""
-    produits, _ = api_client.get_produits()
-    marches, _ = api_client.get_marches()
+    produits_raw, _ = api_client.get_produits()
+    marches_raw, _ = api_client.get_marches()
     
+    produit_id = request.args.get('produit_id', type=int)
+    marche_ids = request.args.getlist('marche_ids', type=int)
+    
+    comparison_data = []
+    selected_produit = None
+    submitted = False
+    
+    if produit_id:
+        submitted = True
+        # Récupérer les données de comparaison du backend
+        res, status = api_client.get_comparaison(produit_id, marche_ids)
+        if status == 200 and isinstance(res, list):
+            from datetime import datetime
+            for item in res:
+                # Transformer pour le template
+                p_data = item.get('produit', {})
+                m_data = item.get('marche', {})
+                
+                date_val = item.get('date', '')
+                try:
+                    if isinstance(date_val, str):
+                        dt = datetime.fromisoformat(date_val.split('T')[0])
+                    else:
+                        dt = date_val
+                except:
+                    dt = datetime.now()
+                    
+                comparison_data.append({
+                    'marche': m_data.get('nom', 'Marché inconnu'),
+                    'ville': m_data.get('ville', ''),
+                    'prix': item.get('prix', 0),
+                    'date': dt
+                })
+        
+        # Trouver le produit sélectionné pour l'affichage
+        for p in produits_raw:
+            if p.get('id') == produit_id:
+                selected_produit = type('P', (), {
+                    'id': p.get('id'),
+                    'nom': p.get('nom', ''),
+                    'unite': p.get('unite', 'kg')
+                })()
+                break
+
     class MockProduit:
         def __init__(self, d):
             self.id = d.get('id')
@@ -173,10 +219,17 @@ def comparaison():
             self.ville = d.get('ville', '')
             self.region = d.get('region', '')
     
-    mock_produits = [MockProduit(p) for p in (produits if produits else [])]
-    mock_marches = [MockMarche(m) for m in (marches if marches else [])]
+    mock_produits = [MockProduit(p) for p in (produits_raw if produits_raw else [])]
+    mock_marches = [MockMarche(m) for m in (marches_raw if marches_raw else [])]
     
-    return render_template('comparaison.html', produits=mock_produits, marches=mock_marches)
+    return render_template('comparaison.html', 
+                           produits=mock_produits, 
+                           marches=mock_marches,
+                           comparison_data=comparison_data,
+                           produit=selected_produit,
+                           produit_id=produit_id,
+                           marche_ids=marche_ids,
+                           submitted=submitted)
 
 @main_bp.route('/about')
 def about():

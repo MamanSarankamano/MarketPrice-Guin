@@ -17,7 +17,7 @@ try:
     CORS_AVAILABLE = True
 except ImportError:
     CORS_AVAILABLE = False
-    print("⚠️  flask-cors n'est pas installé. Installez-le avec: pip install flask-cors")
+    print("ATTENTION: flask-cors n'est pas installé. Installez-le avec: pip install flask-cors")
 
 # Charger les variables d'environnement
 load_dotenv()
@@ -77,7 +77,7 @@ def create_app():
              supports_credentials=True,
              allow_headers=['Content-Type', 'Authorization'],
              methods=['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'])
-        print("✅ CORS configuré pour le frontend sur le port 3000")
+        print("INFO: CORS configuré pour le frontend sur le port 3000")
     
     
     # Enregistrer les blueprints (API uniquement)
